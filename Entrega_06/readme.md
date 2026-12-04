@@ -18,7 +18,9 @@ Además, se muestra un visualizador tipo galería para que el usuario pueda cono
 
 #### 3) La llegada del "Made in China"
 
-El tercer y último hito, aún en desarrollo, busca explorar en profundidad cómo los juegos hechos mayoritariamente en China han comenzado a hacerse un nombre entre el público occidental. Aquí busco mostrar cantidad de premios que han obtenido, cantidad de jugadores e ingresos. Además, quiero agarrarme de 2 casos en específico que son Wukong y Genshin Impact. Especialmente este último y el fenómeno cultural que representó con salida, especialmente aquí en Chile.
+El tercer y último hito busca explorar en profundidad cómo los juegos hechos mayoritariamente en China han comenzado a hacerse un nombre entre el público occidental. Aquí busco mostrar cantidad de premios que han obtenido, cantidad de jugadores e ingresos usando en específico los casos de Black Myth: Wukong y Genshin Impact. Especialmente este último y el fenómeno cultural que representó con su salida, especialmente aquí en Chile.
+
+Este hito sirve como punto de cierre de la historia, abordando cómo elementos concretos de estos videojuegos ayudan enormente a divulgar la cultura China.
 
 
 ### Análisis de hipótesis

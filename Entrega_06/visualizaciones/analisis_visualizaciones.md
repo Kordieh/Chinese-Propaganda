@@ -41,3 +41,37 @@ Todas las portadas de los juegos fueron y están siendo armadas enteramente por 
 ![Visualización 5](visualizacion6.png "Visualización 5")
 
 ### Visualización 6
+
+La visualización 6 permite entender los 3 grandes pasos que tuvo que recorrer la industria china para pasar de entender cómo hacer un videojuego hasta el cómo crear sus propios productos. Es una visualización simple pero que permite ordenar mejor la información.
+
+![Visualización 6](visualizacion7.png "Visualización 6")
+
+### Visualización 7
+
+La visualización 7 tiene como objetivo mostrar de manera más gráfica el impacto comercial que ha tenido Genshin Impact desde su lanzamiento en 2020, en términos de ingresos. La visualización incluye un ejemplode gachapón, pero en la versión final será eliminado.
+
+![Visualización 7](visualizacion8.png "Visualización 7")
+
+### Visualización 8
+
+La visualización 8 tiene como objetivo mostrar de manera gráfica algunas de las regiones en las que se divide el mundo de Genshin Impact, con el fin de acompañar los textos que explican las influencias culturales de cada una; desde China, Japón, Europa y Latinoamérica, y como esto sirvió para facilitar el ingreso a mercados más complicados de entrar.
+
+![Visualización 8](visualizacion9.png "Visualización 8")
+
+### Visualización 9
+
+La visualización 9 es un selector que permite navegar por alguno de los eventos organizados en Chile de manera oficial por miHoYo/Hoyoverse. La idea es mostrar cómo este videojuego ha influenciado directamente en nuestro país gracias a convocar grandes eventos y colaboraciones con empresas como lo puede ser el Metro de Santiago.
+
+![Visualización 9](visualizacion10.png "Visualización 9")
+
+### Visualización 10
+
+La visualización 10 permite mostrar gráficamente la cantidad de premios que ha obtenido Black Myth: Wukong, en conjunto con el enorme éxito en cuanto a cantidad de jugadores simultáneos durante su lanzamiento. Esto con el fin de ejemplificar visualmente cómo un juego 100% "made in China" se transformó en el segundo lanzamiento más importante de la historia de PC.
+
+![Visualización 10](visualizacion11.png "Visualización 10")
+
+### Visualización 11
+
+Por último, la visualización 11 es una tabla, construída en base a una base de datos propia, que muestra de manera gráfica los premios tanto de Genshin Impact como de Black Myth: Wukong. La tabla muestra tanto premios ganados como nominados, además de un filtro en la parte inferior que permite ver cada uno de los premios más en detalle.
+
+![Visualización 11](visualizacion12.png "Visualización 11")
