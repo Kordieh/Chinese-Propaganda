@@ -29,6 +29,7 @@
         function upgradePendingDocsImages() {
           document.documentElement.style.setProperty('--story-btn-bg', 'url("imagenes/boton.png")');
           document.documentElement.style.setProperty('--pergamino-bg', 'url("imagenes/fondo_pergamino.png")');
+          document.documentElement.style.setProperty('--cuadro-verde-bg', 'url("imagenes/fondo_cuadro_verde.png")');
           var pending = document.querySelectorAll('img[src^="docs/"]');
           for (var i = 0; i < pending.length; i += 1) {
             if (!pending[i].complete || pending[i].naturalWidth === 0) {
@@ -118,6 +119,7 @@
         --font-cjk: 'Noto Serif SC', Georgia, serif;
         --story-btn-bg: url('docs/imagenes/boton.png'), url('imagenes/boton.png');
         --pergamino-bg: url('docs/imagenes/fondo_pergamino.png'), url('imagenes/fondo_pergamino.png');
+        --cuadro-verde-bg: url('docs/imagenes/fondo_cuadro_verde.png'), url('imagenes/fondo_cuadro_verde.png');
 
         /* Paleta oficial — Papel de arroz cálido ligeramente amarillo (#F6EED2) + Tinta + Bermellón + Jade + Oro viejo */
         --bg-paper: #f6eed2;
@@ -6114,26 +6116,32 @@
       .h1-step-card {
         width: 100%;
         text-align: left;
-        background-color: var(--bg-paper-elevated);
-        border: 1px solid var(--border-hairline);
-        padding: 20px 20px 22px;
+        background-color: transparent;
+        background-image: var(--cuadro-verde-bg);
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        border: 1.5px solid transparent;
+        padding: 26px 24px 28px;
         cursor: pointer;
         transition:
-          background-color 180ms ease,
           border-color 180ms ease,
           box-shadow 180ms ease,
+          filter 180ms ease,
           transform 180ms var(--ease-fluid);
       }
 
       .h1-step-card:hover {
         border-color: rgba(184, 53, 42, 0.45);
-        background-color: #ffffff;
+        box-shadow: 0 8px 20px rgba(46, 107, 94, 0.16);
+        filter: brightness(1.02);
+        transform: translateY(-1px);
       }
 
       .h1-step-card.is-active {
-        background-color: #ffffff;
         border-color: var(--vermilion);
-        box-shadow: 0 10px 24px rgba(184, 53, 42, 0.12);
+        box-shadow: 0 10px 24px rgba(184, 53, 42, 0.18);
+        filter: brightness(1.03);
       }
 
       .h1-step-kicker {
