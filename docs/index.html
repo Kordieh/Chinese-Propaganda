@@ -30,18 +30,27 @@
           document.documentElement.style.setProperty('--story-btn-bg', 'url("imagenes/boton.png")');
           document.documentElement.style.setProperty('--pergamino-bg', 'url("imagenes/fondo_pergamino.png")');
           document.documentElement.style.setProperty('--cuadro-verde-bg', 'url("imagenes/fondo_cuadro_verde.png")');
+          document.documentElement.style.setProperty('--boton-pequeno-bg', 'url("imagenes/boton_pequeno.png")');
+          document.documentElement.style.setProperty('--separador-bg', 'url("imagenes/separador1.png")');
           var pending = document.querySelectorAll('img[src^="docs/"]');
           for (var i = 0; i < pending.length; i += 1) {
-            if (!pending[i].complete || pending[i].naturalWidth === 0) {
-              tryStripDocsPrefix(pending[i]);
-            }
+            tryStripDocsPrefix(pending[i]);
           }
         }
 
+        var PALO_SVG_FALLBACK =
+          'data:image/svg+xml;charset=utf-8,' +
+          encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 420" preserveAspectRatio="none">' +
+              '<rect x="5" y="4" width="26" height="412" rx="13" fill="#c98f6b" stroke="#3c3734" stroke-width="5"/>' +
+              '<path d="M12 22v376M22 44v340" stroke="#a66c49" stroke-width="2" stroke-linecap="round" opacity="0.55"/>' +
+              '</svg>'
+          );
+
         function tryStripDocsPrefix(imgEl) {
-          if (!imgEl || imgEl.dataset.docsFallbackTried === '1') return false;
+          if (!imgEl) return false;
           var rawSrc = imgEl.getAttribute('src') || '';
-          if (rawSrc.indexOf('docs/') === 0) {
+          if (imgEl.dataset.docsFallbackTried !== '1' && rawSrc.indexOf('docs/') === 0) {
             imgEl.dataset.docsFallbackTried = '1';
             imgEl.dataset.fallbackTried = '1';
             imgEl.addEventListener(
@@ -55,6 +64,15 @@
               { once: true }
             );
             imgEl.setAttribute('src', rawSrc.slice(5));
+            return true;
+          }
+          if (
+            imgEl.classList &&
+            imgEl.classList.contains('deng-puppet-stick') &&
+            imgEl.dataset.stickSvgTried !== '1'
+          ) {
+            imgEl.dataset.stickSvgTried = '1';
+            imgEl.setAttribute('src', PALO_SVG_FALLBACK);
             return true;
           }
           return false;
@@ -120,6 +138,8 @@
         --story-btn-bg: url('docs/imagenes/boton.png'), url('imagenes/boton.png');
         --pergamino-bg: url('docs/imagenes/fondo_pergamino.png'), url('imagenes/fondo_pergamino.png');
         --cuadro-verde-bg: url('docs/imagenes/fondo_cuadro_verde.png'), url('imagenes/fondo_cuadro_verde.png');
+        --boton-pequeno-bg: url('docs/imagenes/boton_pequeno.png'), url('imagenes/boton_pequeno.png');
+        --separador-bg: url('docs/imagenes/separador1.png'), url('imagenes/separador1.png');
 
         /* Paleta oficial — Papel de arroz cálido ligeramente amarillo (#F6EED2) + Tinta + Bermellón + Jade + Oro viejo */
         --bg-paper: #f6eed2;
@@ -237,7 +257,7 @@
         height: var(--greca-height);
         pointer-events: none;
         background-color: var(--bg-paper);
-        background-image: url('docs/imagenes/separador1.png');
+        background-image: var(--separador-bg);
         background-repeat: repeat-x;
         background-position: left center;
         background-size: auto 100%;
@@ -3781,7 +3801,7 @@
       .hook-greca-strip {
         height: 18px;
         background-color: #17161b;
-        background-image: url('docs/imagenes/separador1.png');
+        background-image: var(--separador-bg);
         background-repeat: repeat-x;
         background-position: left center;
         background-size: auto 100%;
@@ -5010,13 +5030,18 @@
 
       /* Cool Japan abajo-centro dejando visibles América, Europa (sin Rusia), Corea, Japón y Oceanía */
       .h1-pergamino.japan-wave-card--cooljapan {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
         left: 50%;
         right: auto;
         top: auto;
         bottom: 64px;
         width: min(880px, calc(100% - 40px));
         max-height: none;
-        padding: 46px 72px 42px;
+        padding: 50px 72px;
         transform: translate3d(-50%, 24px, 0);
       }
 
@@ -5035,18 +5060,16 @@
 
       .h1-pergamino.japan-wave-card--cooljapan .h1-prose-title {
         font-size: clamp(1.14rem, 1.68vw, 1.4rem);
-        margin-bottom: 8px;
+        margin: 0 auto 10px;
+        text-align: center;
       }
 
       .h1-pergamino.japan-wave-card--cooljapan p {
         font-size: 0.94rem;
         line-height: 1.58;
-        margin-bottom: 0;
-      }
-
-      .h1-pergamino.japan-wave-card--cooljapan .japan-wave-epigraph {
-        margin-bottom: 4px;
-        font-size: 0.92rem;
+        margin: 0 auto;
+        text-align: center;
+        max-width: 66ch;
       }
 
       /* Tarjeta "El despertar definitivo del dragón chino" a la derecha con China difuminada a la izquierda */
@@ -5189,6 +5212,198 @@
         100% {
           transform: translate3d(-4px, 0px, 0) rotate(-1.35deg);
         }
+      }
+
+      /* Elencos de marionetas sobre palo de madera en los actos del mapa mundi */
+      .map-puppet-group {
+        position: absolute;
+        bottom: 0;
+        z-index: 21;
+        pointer-events: none;
+      }
+
+      .map-puppet-slot {
+        position: absolute;
+        bottom: 0;
+        pointer-events: none;
+      }
+
+      .map-puppet-group .deng-puppet-rig {
+        transition:
+          transform 820ms cubic-bezier(0.55, 0.06, 0.68, 0.19),
+          opacity 340ms ease 400ms;
+      }
+
+      .map-puppet-group.is-visible:not(#h1-usa-puppets) .deng-puppet-rig,
+      .h1-map-scrolly.is-map-stage-entered #h1-usa-puppets.is-visible .deng-puppet-rig {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+        transition:
+          transform 960ms cubic-bezier(0.22, 1, 0.36, 1) var(--puppet-delay, 0ms),
+          opacity 360ms ease var(--puppet-delay, 0ms);
+      }
+
+      .map-puppet-group.is-visible:not(#h1-usa-puppets) .deng-puppet-sway,
+      .h1-map-scrolly.is-map-stage-entered #h1-usa-puppets.is-visible .deng-puppet-sway {
+        animation: dengPuppetSway var(--sway-dur, 5.6s) ease-in-out var(--sway-delay, 0s) infinite;
+      }
+
+      /* Acto 1: Estados Unidos (gringo3 a la izquierda y computer_space más a la derecha sin tapar el nombre de EE. UU.) */
+      .map-puppet-group--usa {
+        left: clamp(6px, 1.5vw, 32px);
+        width: min(720px, 53vw);
+        height: clamp(390px, 74vh, 620px);
+        z-index: 21;
+      }
+
+      .map-puppet-slot--gringo3 {
+        left: 0%;
+        width: 31%;
+        height: 92%;
+        z-index: 1;
+        --puppet-delay: 0ms;
+        --sway-delay: -0.7s;
+        --sway-dur: 5.9s;
+      }
+
+      .map-puppet-slot--computer {
+        right: 2%;
+        left: auto;
+        width: 32%;
+        height: 84%;
+        z-index: 2;
+        --puppet-delay: 140ms;
+        --sway-delay: -2.8s;
+        --sway-dur: 6.1s;
+      }
+
+      .map-puppet-group--usa .deng-puppet-stick {
+        width: clamp(13px, 1.25vw, 20px);
+      }
+
+      /* Acto 2: Japón 1973 (Mario y Sonic a la derecha) */
+      .map-puppet-group--japan {
+        right: clamp(16px, 4vw, 70px);
+        width: min(520px, 45vw);
+        height: clamp(390px, 74vh, 610px);
+        z-index: 21;
+      }
+
+      .map-puppet-slot--mario {
+        left: 0%;
+        width: 53%;
+        height: 94%;
+        z-index: 2;
+        --puppet-delay: 0ms;
+        --sway-delay: -0.5s;
+        --sway-dur: 5.3s;
+      }
+
+      .map-puppet-slot--sonic {
+        right: 0%;
+        width: 53%;
+        height: 94%;
+        z-index: 1;
+        --puppet-delay: 130ms;
+        --sway-delay: -2.6s;
+        --sway-dur: 5.7s;
+      }
+
+      .map-puppet-slot--mario .deng-puppet-figure,
+      .map-puppet-slot--sonic .deng-puppet-figure {
+        height: 84%;
+        bottom: 16%;
+      }
+
+      /* Acto 5A: Lanzamiento de la NES (a la izquierda del pergamino P3) */
+      .map-puppet-group--nes {
+        left: clamp(16px, 4vw, 72px);
+        width: clamp(290px, 37vw, 500px);
+        height: clamp(360px, 68vh, 560px);
+        z-index: 23;
+      }
+
+      .map-puppet-slot--nes {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        --puppet-delay: 40ms;
+        --sway-delay: -1.1s;
+        --sway-dur: 6s;
+      }
+
+      .map-puppet-slot--nes .deng-puppet-stick {
+        bottom: -26px;
+        height: 55%;
+        width: clamp(18px, 1.8vw, 26px);
+      }
+
+      .map-puppet-slot--nes .deng-puppet-figure {
+        width: 100%;
+        height: auto;
+        max-height: 68%;
+        bottom: 26%;
+      }
+
+      /* Acto 5B: Cool Japan (Sakura izq., Doraemon centro y Sailor Moon der., justo detrás del pergamino centrado) */
+      .map-puppet-group--cooljapan {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 0;
+        width: min(820px, calc(100% - 28px));
+        height: clamp(500px, 88vh, 740px);
+        z-index: 23;
+      }
+
+      .map-puppet-slot--sakura {
+        left: 3%;
+        width: 32%;
+        height: 96%;
+        z-index: 2;
+        --puppet-delay: 70ms;
+        --sway-delay: -0.8s;
+        --sway-dur: 5.4s;
+      }
+
+      .map-puppet-slot--doraemon {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 33%;
+        height: 98%;
+        z-index: 1;
+        --puppet-delay: 0ms;
+        --sway-delay: -2.3s;
+        --sway-dur: 5.8s;
+      }
+
+      .map-puppet-slot--sailormoon {
+        right: 3%;
+        width: 32%;
+        height: 98%;
+        z-index: 2;
+        --puppet-delay: 140ms;
+        --sway-delay: -3.6s;
+        --sway-dur: 5.5s;
+      }
+
+      .map-puppet-group--cooljapan .deng-puppet-stick {
+        bottom: -24px;
+        height: 60%;
+      }
+
+      .map-puppet-slot--sakura .deng-puppet-figure {
+        height: 66%;
+        bottom: 32%;
+      }
+
+      .map-puppet-slot--doraemon .deng-puppet-figure {
+        height: 66%;
+        bottom: 32%;
+      }
+
+      .map-puppet-slot--sailormoon .deng-puppet-figure {
+        height: 70%;
+        bottom: 28%;
       }
 
       /* Secuencia centrada sobre China gigante y difuminada (estilo beat narrativo del Hito 2) */
@@ -5472,6 +5687,40 @@
           width: 138px;
           height: 270px;
           z-index: 22;
+        }
+        .map-puppet-group--usa {
+          left: 50%;
+          transform: translateX(-50%);
+          width: calc(100% - 16px);
+          height: 310px;
+          bottom: auto;
+          top: 84px;
+          z-index: 21;
+        }
+        .map-puppet-group--japan {
+          left: 50%;
+          right: auto;
+          transform: translateX(-50%);
+          width: min(340px, calc(100% - 24px));
+          height: 290px;
+          bottom: auto;
+          top: 88px;
+          z-index: 21;
+        }
+        .map-puppet-group--nes {
+          left: 50%;
+          transform: translateX(-50%);
+          width: min(300px, 78vw);
+          height: 250px;
+          bottom: auto;
+          top: 96px;
+          z-index: 22;
+        }
+        .map-puppet-group--cooljapan {
+          width: calc(100% - 16px);
+          height: 410px;
+          bottom: 18px;
+          z-index: 23;
         }
       }
 
@@ -6214,9 +6463,15 @@
         padding-top: clamp(28px, 4vw, 48px);
       }
 
-      /* Banner editorial de apertura con ilustración estilo Liyue / tinta china */
+      /* Escenario y banner editorial de apertura del Hito 3 con personajes asomándose */
+      .h3-opener-stage {
+        position: relative;
+        overflow: visible;
+      }
+
       .h3-opener-banner {
         position: relative;
+        z-index: 2;
         overflow: hidden;
         min-height: clamp(320px, 42svh, 440px);
         display: flex;
@@ -6257,8 +6512,145 @@
 
       .h3-opener-content {
         position: relative;
+        z-index: 3;
+        max-width: 640px;
+      }
+
+      .h3-opener-puppets {
+        position: absolute;
+        bottom: -10px;
+        z-index: 4;
+        pointer-events: none;
+      }
+
+      .h3-opener-puppets--left {
+        left: clamp(-24px, -1.6vw, -4px);
+        width: clamp(220px, 27vw, 360px);
+        height: clamp(285px, 43svh, 425px);
+      }
+
+      .h3-opener-puppets--right {
+        right: clamp(-22px, -1.4vw, -4px);
+        width: clamp(190px, 22vw, 305px);
+        height: clamp(300px, 45svh, 440px);
+      }
+
+      .h3-opener-puppet-slot {
+        position: absolute;
+        bottom: 0;
+        pointer-events: none;
+      }
+
+      .h3-opener-puppet-slot--genshin1 {
+        left: 0%;
+        width: 52%;
+        height: 96%;
+        z-index: 3;
+        --puppet-delay: 80ms;
+        --sway-delay: -0.6s;
+        --sway-dur: 5.4s;
+      }
+
+      .h3-opener-puppet-slot--genshin2 {
+        left: 27%;
+        width: 48%;
+        height: 88%;
         z-index: 2;
-        max-width: 780px;
+        --puppet-delay: 200ms;
+        --sway-delay: -2.2s;
+        --sway-dur: 5.9s;
+      }
+
+      .h3-opener-puppet-slot--genshin3 {
+        left: 52%;
+        width: 48%;
+        height: 82%;
+        z-index: 1;
+        --puppet-delay: 320ms;
+        --sway-delay: -3.5s;
+        --sway-dur: 5.6s;
+      }
+
+      .h3-opener-puppet-slot--wukong {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        --puppet-delay: 180ms;
+        --sway-delay: -1.4s;
+        --sway-dur: 5.7s;
+      }
+
+      .h3-opener-puppet-rig {
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        will-change: transform, opacity;
+        transition:
+          transform 920ms cubic-bezier(0.22, 1, 0.36, 1) var(--puppet-delay, 0ms),
+          opacity 420ms ease var(--puppet-delay, 0ms);
+      }
+
+      .h3-opener-puppets--left .h3-opener-puppet-rig {
+        transform: translate3d(-44px, 72%, 0) rotate(-6deg);
+      }
+
+      .h3-opener-puppets--right .h3-opener-puppet-rig {
+        transform: translate3d(44px, 72%, 0) rotate(6deg);
+      }
+
+      .h3-opener-stage.is-puppets-visible .h3-opener-puppet-rig {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 1;
+      }
+
+      .h3-opener-stage.is-puppets-visible .h3-opener-puppets .deng-puppet-sway {
+        animation: dengPuppetSway var(--sway-dur, 5.6s) ease-in-out var(--sway-delay, 0s) infinite;
+      }
+
+      .h3-opener-puppets .deng-puppet-stick {
+        bottom: -12px;
+        height: 40%;
+        width: clamp(12px, 1.1vw, 18px);
+      }
+
+      .h3-opener-puppets .deng-puppet-figure {
+        bottom: 14%;
+        height: 84%;
+        filter: drop-shadow(0 12px 24px rgba(10, 8, 6, 0.52));
+      }
+
+      @media (max-width: 960px) {
+        .h3-opener-puppets--left {
+          left: -6px;
+          width: clamp(160px, 28vw, 240px);
+          height: clamp(210px, 34svh, 290px);
+        }
+        .h3-opener-puppets--right {
+          right: -6px;
+          width: clamp(135px, 23vw, 210px);
+          height: clamp(220px, 36svh, 305px);
+        }
+      }
+
+      @media (max-width: 720px) {
+        .h3-opener-banner {
+          padding-top: 155px;
+        }
+        .h3-opener-puppets {
+          top: -8px;
+          bottom: auto;
+        }
+        .h3-opener-puppets--left {
+          left: 2px;
+          width: 175px;
+          height: 170px;
+        }
+        .h3-opener-puppets--right {
+          right: 2px;
+          width: 130px;
+          height: 175px;
+        }
       }
 
       .h3-opener-meta {
@@ -6964,84 +7356,230 @@
       }
 
       /* Beat 3: El factor de la cultura — Atlas Interactivo de Teyvat */
-      .h3-culture-hero {
-        position: relative;
+      .h3-cultura-intro-scroll {
         margin-bottom: 26px;
-        border: 1px solid rgba(184, 138, 46, 0.36);
-        background: var(--bg-paper-elevated);
+      }
+
+      .h3-region-carousel {
+        position: relative;
+        margin-bottom: 24px;
+        border: 1px solid rgba(184, 138, 46, 0.42);
+        background: #1b1714;
         overflow: hidden;
         box-shadow: var(--shadow-soft);
       }
 
-      .h3-culture-hero img {
-        display: block;
+      .h3-carousel-viewport {
+        position: relative;
         width: 100%;
-        aspect-ratio: 16 / 7;
-        object-fit: cover;
-        object-position: center 46%;
+        aspect-ratio: 16 / 8.5;
+        min-height: 250px;
+        max-height: 520px;
+        overflow: hidden;
+        background: #1b1714;
       }
 
-      .h3-culture-hero-caption {
-        padding: 12px 20px;
+      .h3-carousel-track {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        transition: transform 460ms var(--ease-fluid);
+        will-change: transform;
+      }
+
+      .h3-carousel-slide {
+        flex: 0 0 100%;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        position: relative;
+      }
+
+      .h3-carousel-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        user-select: none;
+      }
+
+      .h3-carousel-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 4;
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        border: 1px solid rgba(230, 198, 120, 0.65);
+        background: rgba(30, 29, 34, 0.72);
+        color: #fbf5e2;
+        font-size: 1.45rem;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        backdrop-filter: blur(4px);
+        transition:
+          background-color 180ms ease,
+          border-color 180ms ease,
+          transform 180ms var(--ease-fluid);
+      }
+
+      .h3-carousel-nav:hover,
+      .h3-carousel-nav:focus-visible {
+        background: var(--vermilion);
+        border-color: #f3d79b;
+        transform: translateY(-50%) scale(1.06);
+        outline: none;
+      }
+
+      .h3-carousel-nav--prev {
+        left: 14px;
+      }
+
+      .h3-carousel-nav--next {
+        right: 14px;
+      }
+
+      .h3-carousel-footer {
+        padding: 12px 18px;
         display: flex;
         justify-content: space-between;
         align-items: center;
         gap: 12px;
         flex-wrap: wrap;
-        font-size: 0.84rem;
+        font-size: 0.86rem;
         color: var(--ink-muted);
         border-top: 1px solid var(--border-hairline);
-        background: rgba(251, 245, 226, 0.94);
+        background: rgba(251, 245, 226, 0.96);
+      }
+
+      .h3-carousel-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .h3-carousel-region-tag {
+        font-family: var(--font-display);
+        font-weight: 800;
+        color: var(--vermilion);
+      }
+
+      .h3-carousel-caption-text {
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .h3-carousel-controls-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .h3-carousel-counter {
+        font-family: var(--font-serif);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.84rem;
+        color: var(--ink-muted);
+      }
+
+      .h3-carousel-dots {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .h3-carousel-dot {
+        width: 10px;
+        height: 10px;
+        padding: 0;
+        border-radius: 999px;
+        border: 1.5px solid rgba(184, 53, 42, 0.45);
+        background: transparent;
+        cursor: pointer;
+        transition:
+          background-color 180ms ease,
+          border-color 180ms ease,
+          transform 180ms var(--ease-fluid);
+      }
+
+      .h3-carousel-dot:hover {
+        border-color: var(--vermilion);
+        transform: scale(1.15);
+      }
+
+      .h3-carousel-dot.is-active {
+        background: var(--vermilion);
+        border-color: var(--vermilion);
+        transform: scale(1.18);
       }
 
       .h3-atlas-tabs {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 8px;
-        margin-bottom: 20px;
+        gap: 12px;
+        margin-bottom: 22px;
       }
 
       .h3-atlas-tab {
-        min-height: 48px;
-        padding: 10px 14px;
-        background: rgba(251, 245, 226, 0.84);
-        border: 1px solid rgba(30, 29, 34, 0.16);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 76px;
+        padding: 14px 20px;
+        background-color: transparent;
+        background-image: var(--boton-pequeno-bg);
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        border: none;
         color: var(--ink);
         font-family: var(--font-display);
-        font-size: 0.9rem;
-        font-weight: 700;
-        text-align: left;
+        font-size: 0.96rem;
+        font-weight: 800;
+        text-align: center;
         cursor: pointer;
+        filter: drop-shadow(0 3px 6px rgba(30, 29, 34, 0.14));
         transition:
-          background-color 180ms var(--ease-fluid),
-          border-color 180ms var(--ease-fluid),
           color 180ms var(--ease-fluid),
+          filter 180ms var(--ease-fluid),
           transform 180ms var(--ease-fluid);
       }
 
       .h3-atlas-tab span {
         display: block;
         font-family: var(--font-serif);
-        font-size: 0.86rem;
-        font-weight: 400;
+        font-size: 0.82rem;
+        font-weight: 500;
         color: var(--ink-muted);
         margin-top: 2px;
       }
 
       .h3-atlas-tab:hover,
       .h3-atlas-tab:focus-visible {
-        border-color: var(--jade);
+        color: var(--vermilion);
+        filter: drop-shadow(0 6px 12px rgba(184, 53, 42, 0.24)) brightness(1.03);
+        transform: translateY(-2px);
         outline: none;
       }
 
       .h3-atlas-tab.is-active {
-        background: var(--ink);
-        border-color: var(--ink);
-        color: #fbf5e2;
+        background-color: transparent;
+        background-image: var(--boton-pequeno-bg);
+        color: var(--vermilion);
+        filter: drop-shadow(0 6px 14px rgba(184, 53, 42, 0.34)) saturate(1.18) contrast(1.04);
+        transform: translateY(-2px) scale(1.02);
       }
 
       .h3-atlas-tab.is-active span {
-        color: #e6c678;
+        color: var(--jade);
+        font-weight: 600;
       }
 
       .h3-atlas-grid {
@@ -7233,6 +7771,70 @@
         box-shadow: var(--shadow-soft);
         display: flex;
         flex-direction: column;
+      }
+
+      .h3-chile-carousel {
+        position: relative;
+        width: 100%;
+        background: #1b1714;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .h3-chile-carousel-viewport {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: #1b1714;
+      }
+
+      .h3-chile-carousel-track {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        transition: transform 420ms var(--ease-fluid);
+        will-change: transform;
+      }
+
+      .h3-chile-carousel-slide {
+        flex: 0 0 100%;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+
+      .h3-chile-carousel-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        user-select: none;
+      }
+
+      .h3-chile-carousel-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 9px 16px;
+        background: rgba(251, 245, 226, 0.96);
+        border-top: 1px solid rgba(30, 29, 34, 0.08);
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+      }
+
+      .h3-chile-carousel-caption {
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .h3-chile-carousel-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
       }
 
       .h3-chile-photo {
@@ -8425,6 +9027,7 @@
         .china-beat-chunk,
         .deng-puppet-rig,
         .deng-puppet-sway,
+        .h3-opener-puppet-rig,
         .h1-map-svg,
         .scroll-cue-row,
         .bridge-line,
@@ -9107,6 +9710,26 @@
                   </p>
                 </article>
 
+                <!-- Marionetas Acto 1: Cultura estadounidense y Computer Space -->
+                <div id="h1-usa-puppets" class="map-puppet-group map-puppet-group--usa is-visible" aria-hidden="true">
+                  <div class="map-puppet-slot map-puppet-slot--gringo3">
+                    <div class="deng-puppet-rig">
+                      <div class="deng-puppet-sway">
+                        <img class="deng-puppet-stick" src="docs/imagenes/palo.png" alt="" loading="eager" decoding="async" />
+                        <img class="deng-puppet-figure" src="docs/imagenes/gringo3.png" alt="" loading="eager" decoding="async" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="map-puppet-slot map-puppet-slot--computer">
+                    <div class="deng-puppet-rig">
+                      <div class="deng-puppet-sway">
+                        <img class="deng-puppet-stick" src="docs/imagenes/palo.png" alt="" loading="eager" decoding="async" />
+                        <img class="deng-puppet-figure" src="docs/imagenes/computer_space.png" alt="" loading="eager" decoding="async" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 <!-- ACTO 2: Tarjeta Japón (1973) -->
                 <article
                   id="h1-duopoly-card-japan"
@@ -9120,6 +9743,26 @@
                     A la par que Estados Unidos dominaba el mercado doméstico, <strong>Japón no se quedaba atrás</strong>. Desde la llegada de las primeras máquinas arcade en 1973, empresas como <strong>Taito, Sega, Namco y Nintendo comenzaban a labrar su nombre en la industria</strong>. A paso lento pero constante, bajo la mentalidad del <strong><em>Kaizen</em> (改善), la «mejora continua japonesa»</strong>, los nipones comenzaban a hacerse un nombre.
                   </p>
                 </article>
+
+                <!-- Marionetas Acto 2: Mario y Sonic (a la derecha de la tarjeta de Japón) -->
+                <div id="h1-japan-puppets" class="map-puppet-group map-puppet-group--japan" aria-hidden="true">
+                  <div class="map-puppet-slot map-puppet-slot--mario">
+                    <div class="deng-puppet-rig">
+                      <div class="deng-puppet-sway">
+                        <img class="deng-puppet-stick" src="docs/imagenes/palo.png" alt="" loading="eager" decoding="async" />
+                        <img class="deng-puppet-figure" src="docs/imagenes/mario.png" alt="" loading="eager" decoding="async" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="map-puppet-slot map-puppet-slot--sonic">
+                    <div class="deng-puppet-rig">
+                      <div class="deng-puppet-sway">
+                        <img class="deng-puppet-stick" src="docs/imagenes/palo.png" alt="" loading="eager" decoding="async" />
+                        <img class="deng-puppet-figure" src="docs/imagenes/sonic.png" alt="" loading="eager" decoding="async" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
                 <!-- ACTO 3B: Crack del 83 sobre EE. UU. oscurecido (Letrero chino + archivo fotográfico + 2 párrafos) -->
                 <div id="crack83-chapter" class="h1-crack83-stage-layer" data-reveal-state="waiting">
@@ -9287,6 +9930,18 @@
                   </div>
                 </div>
 
+                <!-- Marioneta Acto 5A: Consola NES (a la izquierda del pergamino) -->
+                <div id="h1-nes-puppet" class="map-puppet-group map-puppet-group--nes" aria-hidden="true">
+                  <div class="map-puppet-slot map-puppet-slot--nes">
+                    <div class="deng-puppet-rig">
+                      <div class="deng-puppet-sway">
+                        <img class="deng-puppet-stick" src="docs/imagenes/palo.png" alt="" loading="eager" decoding="async" />
+                        <img class="deng-puppet-figure" src="docs/imagenes/nes.png" alt="" loading="eager" decoding="async" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 <!-- ACTO 5A: Rescate japonés / NES (sobre Japón a la izquierda con aura pulsante) -->
                 <article
                   id="japan-wave-card-p3"
@@ -9303,6 +9958,34 @@
                   </p>
                 </article>
 
+                <!-- Marionetas Acto 5B: Sakura (izq.), Doraemon (centro) y Sailor Moon (der.) centradas detrás del pergamino Cool Japan -->
+                <div id="h1-cooljapan-puppets" class="map-puppet-group map-puppet-group--cooljapan" aria-hidden="true">
+                  <div class="map-puppet-slot map-puppet-slot--sakura">
+                    <div class="deng-puppet-rig">
+                      <div class="deng-puppet-sway">
+                        <img class="deng-puppet-stick" src="docs/imagenes/palo.png" alt="" loading="eager" decoding="async" />
+                        <img class="deng-puppet-figure" src="docs/imagenes/sakura_card.png" alt="" loading="eager" decoding="async" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="map-puppet-slot map-puppet-slot--doraemon">
+                    <div class="deng-puppet-rig">
+                      <div class="deng-puppet-sway">
+                        <img class="deng-puppet-stick" src="docs/imagenes/palo.png" alt="" loading="eager" decoding="async" />
+                        <img class="deng-puppet-figure" src="docs/imagenes/doraemon.png" alt="" loading="eager" decoding="async" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="map-puppet-slot map-puppet-slot--sailormoon">
+                    <div class="deng-puppet-rig">
+                      <div class="deng-puppet-sway">
+                        <img class="deng-puppet-stick" src="docs/imagenes/palo.png" alt="" loading="eager" decoding="async" />
+                        <img class="deng-puppet-figure" src="docs/imagenes/sailor_moon.png" alt="" loading="eager" decoding="async" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 <!-- ACTO 5B: Cool Japan y Hallyu (tras la ola roja que pinta Corea del Sur, Oceanía, América y Europa sin Rusia) -->
                 <article
                   id="japan-wave-card-cooljapan"
@@ -9314,7 +9997,6 @@
                 >
                   <span class="context-scroll-rod context-scroll-rod--left" aria-hidden="true"></span>
                   <span class="context-scroll-rod context-scroll-rod--right" aria-hidden="true"></span>
-                  <div class="japan-wave-epigraph">«Y todo, auspiciado por el gobierno japonés…»</div>
                   <h3 class="h1-prose-title">Cuando la cultura pop se convierte en diplomacia</h3>
                   <p>
                     Bajo el llamado <a href="https://www-yokogaomag-com.translate.goog/editorial/project-cool-japan?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc" target="_blank" rel="noopener noreferrer">Cool Japan</a>, una estrategia impulsada por el gobierno de Japón para proyectarse culturalmente en Occidente mediante la utilización del llamado <em>soft power</em>, se impulsaron las industrias de los videojuegos, el anime y el manga, junto a un camino paralelo que más tarde consolidaría Corea del Sur con la ola <strong>Hallyu</strong>.
@@ -10016,24 +10698,66 @@
         <!-- BEAT 1: Apertura y Prólogo interactivo del "Know-How" -->
         <section id="h3-knowhow" class="h3-section rice-paper-pattern stagger-block" data-stagger-block="hito3-knowhow" data-theater-scene="4" aria-label="Hito 03: La llegada del Made in China">
           <div class="container">
-            <header class="h3-opener-banner stagger-item" data-stagger-order="0">
-              <img
-                class="h3-opener-img"
-                src="docs/imagenes/hito3_trojan_banner.jpg"
-                alt="Ilustración en tinta y acuarela de un puerto clásico chino con linternas elevándose hacia el horizonte global"
-                loading="eager"
-                decoding="async"
-                referrerpolicy="no-referrer"
-              />
-              <div class="h3-opener-content">
-                <div class="h3-opener-meta">
-                  <span class="hito-numeral" aria-hidden="true">三</span>
-                  <span>Hito 03 · El «Made in China»</span>
+            <div class="h3-opener-stage" id="h3-opener-stage">
+              <header class="h3-opener-banner stagger-item" data-stagger-order="0">
+                <img
+                  class="h3-opener-img"
+                  src="docs/imagenes/hito3_trojan_banner.jpg"
+                  alt="Ilustración en tinta y acuarela de un puerto clásico chino con linternas elevándose hacia el horizonte global"
+                  loading="eager"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="h3-opener-content">
+                  <div class="h3-opener-meta">
+                    <span class="hito-numeral" aria-hidden="true">三</span>
+                    <span>Hito 03 · El «Made in China»</span>
+                  </div>
+                  <h2 class="h3-opener-title">La llegada del «Made in China»</h2>
+                  <p class="h3-opener-subtitle">«Del fenómeno de Genshin Impact al éxito de Black Myth: Wukong»</p>
                 </div>
-                <h2 class="h3-opener-title">La llegada del «Made in China»</h2>
-                <p class="h3-opener-subtitle">«Del fenómeno de Genshin Impact al éxito de Black Myth: Wukong»</p>
+              </header>
+
+              <!-- Personajes de Genshin Impact asomándose por la izquierda -->
+              <div id="h3-opener-puppets-left" class="h3-opener-puppets h3-opener-puppets--left" aria-hidden="true">
+                <div class="h3-opener-puppet-slot h3-opener-puppet-slot--genshin1">
+                  <div class="h3-opener-puppet-rig">
+                    <div class="deng-puppet-sway">
+                      <img class="deng-puppet-stick" src="docs/imagenes/palo.png" alt="" loading="eager" decoding="async" />
+                      <img class="deng-puppet-figure" src="docs/imagenes/personaje_genshin_1.png" alt="" loading="eager" decoding="async" />
+                    </div>
+                  </div>
+                </div>
+                <div class="h3-opener-puppet-slot h3-opener-puppet-slot--genshin2">
+                  <div class="h3-opener-puppet-rig">
+                    <div class="deng-puppet-sway">
+                      <img class="deng-puppet-stick" src="docs/imagenes/palo.png" alt="" loading="eager" decoding="async" />
+                      <img class="deng-puppet-figure" src="docs/imagenes/personaje_genshin_2.png" alt="" loading="eager" decoding="async" />
+                    </div>
+                  </div>
+                </div>
+                <div class="h3-opener-puppet-slot h3-opener-puppet-slot--genshin3">
+                  <div class="h3-opener-puppet-rig">
+                    <div class="deng-puppet-sway">
+                      <img class="deng-puppet-stick" src="docs/imagenes/palo.png" alt="" loading="eager" decoding="async" />
+                      <img class="deng-puppet-figure" src="docs/imagenes/personaje_genshin_3.png" alt="" loading="eager" decoding="async" />
+                    </div>
+                  </div>
+                </div>
               </div>
-            </header>
+
+              <!-- Personaje de Black Myth: Wukong asomándose por la derecha -->
+              <div id="h3-opener-puppets-right" class="h3-opener-puppets h3-opener-puppets--right" aria-hidden="true">
+                <div class="h3-opener-puppet-slot h3-opener-puppet-slot--wukong">
+                  <div class="h3-opener-puppet-rig">
+                    <div class="deng-puppet-sway">
+                      <img class="deng-puppet-stick" src="docs/imagenes/palo.png" alt="" loading="eager" decoding="async" />
+                      <img class="deng-puppet-figure" src="docs/imagenes/personaje_wukong.png" alt="" loading="eager" decoding="async" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="container" style="margin-top: clamp(32px, 4.5vw, 52px);">
@@ -10236,26 +10960,56 @@
         <section id="h3-cultura" class="h3-section h3-section--tight-top rice-paper-pattern stagger-block" data-stagger-block="hito3-cultura" data-theater-scene="2" aria-label="El factor de la cultura en Genshin Impact">
           <div class="container">
             <div class="h3-section-head stagger-item" data-stagger-order="0">
-              <p class="h3-section-kicker">Soft power · Universos inspirados en naciones reales</p>
               <h3 class="h3-section-title">El factor de la cultura</h3>
               <p class="h3-section-lead">Explora cómo <em>Genshin Impact</em> teje referencias reales de China y el extranjero para derribar barreras culturales en mercados reticentes.</p>
             </div>
 
-            <figure class="h3-culture-hero stagger-item" data-stagger-order="1">
-              <img
-                src="docs/imagenes/hito3_liyue_culture.jpg"
-                alt="Paisaje panorámico en acuarela que une cumbres doradas y puentes con farolillos rojos de inspiración china con colinas de cerezos y santuarios japoneses"
-                loading="lazy"
-                decoding="async"
-                referrerpolicy="no-referrer"
-              />
-              <figcaption class="h3-culture-hero-caption">
-                <span>Fig. 1 · Puentes visuales entre Liyue (China) e Inazuma (Japón) dentro del universo narrativo</span>
-                <span>Tinta china · Pigmento mineral</span>
-              </figcaption>
-            </figure>
+            <article class="h3-pergamino-compact h3-pergamino-scroll h3-cultura-intro-scroll stagger-item" data-stagger-order="1" data-pergamino-state="idle" aria-label="Influencia cultural y regiones inspiradas en países reales">
+              <span class="context-scroll-rod context-scroll-rod--left" aria-hidden="true"></span>
+              <span class="context-scroll-rod context-scroll-rod--right" aria-hidden="true"></span>
+              <p>
+                Tanto en <em>Genshin Impact</em> como en <em>Black Myth: Wukong</em> el factor de la influencia cultural ha sido decidor para explicar el tremendo éxito que ambos juegos han tenido.
+              </p>
+              <p>
+                En el caso específico de <em>Genshin Impact</em>, toma varios elementos culturales de China y de diferentes países extranjeros para desarrollar un universo narrativo y jugable que pocos juegos del mercado son capaces de imitar. Los elementos culturales chinos se ven en personajes, regiones enteras del mapa, eventos inspirados en festivales de China y una inmensidad de elementos más.
+              </p>
+              <p>
+                En el caso de las regiones del juego —uno de los elementos más destacables del universo narrativo— estas están fuertemente inspiradas en países reales, implementando elementos culturales de cada uno. Esto facilitó penetrar en mercados que pudiesen ser más reticentes al ver sus culturas representadas allí: <strong>Liyue como China, Inazuma como Japón</strong>, entre otras.
+              </p>
+            </article>
 
-            <div class="stagger-item" data-stagger-order="2">
+            <div class="h3-region-carousel stagger-item" id="h3-region-carousel" data-stagger-order="2" role="region" aria-roledescription="carrusel" aria-label="Galería visual de las regiones de Genshin Impact">
+              <div class="h3-carousel-viewport">
+                <div class="h3-carousel-track" id="h3-carousel-track">
+                  <figure class="h3-carousel-slide">
+                    <img src="docs/imagenes/liyue1.webp" alt="Puerto de Liyue al atardecer con embarcaciones y arquitectura tradicional china" loading="lazy" decoding="async" />
+                  </figure>
+                  <figure class="h3-carousel-slide">
+                    <img src="docs/imagenes/liyue2.jpg" alt="Rito de la Linterna en el puerto de Liyue iluminado de noche con farolillos" loading="lazy" decoding="async" />
+                  </figure>
+                  <figure class="h3-carousel-slide">
+                    <img src="docs/imagenes/liyue3.jpg" alt="Cumbres kársticas de Liyue entre nubes inspiradas en los paisajes de Zhangjiajie" loading="lazy" decoding="async" />
+                  </figure>
+                  <figure class="h3-carousel-slide">
+                    <img src="docs/imagenes/liyue4.png" alt="Amanecer dorado sobre los acantilados y el puerto de Liyue" loading="lazy" decoding="async" />
+                  </figure>
+                </div>
+                <button type="button" class="h3-carousel-nav h3-carousel-nav--prev" id="h3-carousel-prev" aria-label="Imagen anterior">&#8249;</button>
+                <button type="button" class="h3-carousel-nav h3-carousel-nav--next" id="h3-carousel-next" aria-label="Imagen siguiente">&#8250;</button>
+              </div>
+              <div class="h3-carousel-footer">
+                <div class="h3-carousel-meta">
+                  <span class="h3-carousel-region-tag" id="h3-carousel-region-tag">Liyue · China</span>
+                  <span class="h3-carousel-caption-text" id="h3-carousel-caption">Puerto de Liyue al atardecer: arquitectura portuaria y siluetas tradicionales chinas.</span>
+                </div>
+                <div class="h3-carousel-controls-right">
+                  <span class="h3-carousel-counter" id="h3-carousel-counter">1 / 4</span>
+                  <div class="h3-carousel-dots" id="h3-carousel-dots" role="tablist" aria-label="Seleccionar fotografía de la región"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stagger-item" data-stagger-order="3">
               <div class="h3-atlas-tabs" role="tablist" aria-label="Regiones y claves culturales de Genshin Impact">
                 <button type="button" role="tab" class="h3-atlas-tab is-active" aria-selected="true" data-h3-region="liyue">
                   Liyue
@@ -10291,18 +11045,9 @@
                   </ul>
                 </div>
 
-                <article class="h3-pergamino-compact h3-pergamino-scroll" data-pergamino-state="idle" aria-label="Análisis del factor cultural">
+                <article class="h3-pergamino-compact h3-pergamino-scroll" data-pergamino-state="idle" aria-label="Banda sonora, Rito de la Linterna y Ópera de Pekín">
                   <span class="context-scroll-rod context-scroll-rod--left" aria-hidden="true"></span>
                   <span class="context-scroll-rod context-scroll-rod--right" aria-hidden="true"></span>
-                  <p>
-                    Tanto en <em>Genshin Impact</em> como en <em>Black Myth: Wukong</em> el factor de la influencia cultural ha sido decidor para explicar el tremendo éxito que ambos juegos han tenido.
-                  </p>
-                  <p>
-                    En el caso específico de <em>Genshin Impact</em>, toma varios elementos culturales de China y de diferentes países extranjeros para desarrollar un universo narrativo y jugable que pocos juegos del mercado son capaces de imitar. Los elementos culturales chinos se ven en personajes, regiones enteras del mapa, eventos inspirados en festivales de China y una inmensidad de elementos más.
-                  </p>
-                  <p>
-                    En el caso de las regiones del juego —uno de los elementos más destacables del universo narrativo— estas están fuertemente inspiradas en países reales, implementando elementos culturales de cada uno. Esto facilitó penetrar en mercados que pudiesen ser más reticentes al ver sus culturas representadas allí: <strong>Liyue como China, Inazuma como Japón</strong>, entre otras.
-                  </p>
                   <p>
                     Aspectos como la banda sonora son de los elementos más alabados de <em>Genshin Impact</em> y uno de los motivos de su gran éxito. La banda sonora de la región de Liyue combina orquestas sinfónicas occidentales con instrumentos tradicionales chinos como el <strong>erhu</strong>, la <strong>pipa</strong> y el <strong>guzheng</strong>.
                   </p>
@@ -10357,14 +11102,30 @@
 
             <div class="h3-chile-grid stagger-item" data-stagger-order="2">
               <article class="h3-chile-stage-card" aria-live="polite">
-                <img
-                  class="h3-chile-photo"
-                  src="docs/imagenes/hito3_santiago_metro.jpg"
-                  alt="Ilustración editorial de un tren de la Línea 1 del Metro de Santiago brandeado con motivos fantásticos y pasajeros esperando en el andén"
-                  loading="lazy"
-                  decoding="async"
-                  referrerpolicy="no-referrer"
-                />
+                <div class="h3-chile-carousel" id="h3-chile-carousel" role="region" aria-roledescription="carrusel" aria-label="Galería fotográfica del evento en Chile">
+                  <div class="h3-chile-carousel-viewport">
+                    <div class="h3-chile-carousel-track" id="h3-chile-carousel-track">
+                      <figure class="h3-chile-carousel-slide">
+                        <img src="docs/imagenes/festival_verano1.jpg" alt="Stand oficial de Genshin Impact en el Festival de Verano en Mallplaza Oeste con fans y cosplayers" loading="lazy" decoding="async" />
+                      </figure>
+                      <figure class="h3-chile-carousel-slide">
+                        <img src="docs/imagenes/festival_verano2.jpg" alt="Multitud de asistentes haciendo fila en el Festival de Verano de Genshin Impact en Santiago" loading="lazy" decoding="async" />
+                      </figure>
+                      <figure class="h3-chile-carousel-slide">
+                        <img src="docs/imagenes/festival_verano3.jpg" alt="Afiche oficial del Festival de Verano 2023 de Genshin Impact en Santiago de Chile" loading="lazy" decoding="async" />
+                      </figure>
+                    </div>
+                    <button type="button" class="h3-carousel-nav h3-carousel-nav--prev" id="h3-chile-carousel-prev" aria-label="Foto anterior del evento">&#8249;</button>
+                    <button type="button" class="h3-carousel-nav h3-carousel-nav--next" id="h3-chile-carousel-next" aria-label="Foto siguiente del evento">&#8250;</button>
+                  </div>
+                  <div class="h3-chile-carousel-bar">
+                    <span class="h3-chile-carousel-caption" id="h3-chile-carousel-caption">Activación oficial en Mallplaza Oeste con cosplayers y puestos temáticos.</span>
+                    <div class="h3-chile-carousel-controls">
+                      <span class="h3-carousel-counter" id="h3-chile-carousel-counter">1 / 3</span>
+                      <div class="h3-carousel-dots" id="h3-chile-carousel-dots" role="tablist" aria-label="Seleccionar fotografía del evento"></div>
+                    </div>
+                  </div>
+                </div>
                 <div class="h3-chile-stop-body">
                   <div>
                     <p class="h3-chile-stop-kicker" id="h3-chile-kicker">Diciembre de 2023 · Mallplaza Oeste y malls de Santiago</p>
@@ -10397,11 +11158,10 @@
                   >
                     <div class="h3-bip-face h3-bip-face--front">
                       <img
-                        src="docs/imagenes/hito3_bip_card_art.jpg"
-                        alt="Diseño conmemorativo de tarjeta de transporte con nubes celadón, montañas doradas y sello bermellón sobre papel de arroz"
+                        src="docs/imagenes/bip_genshin.webp"
+                        alt="Tarjeta Bip! edición oficial de Genshin Impact en colaboración con el Metro de Santiago"
                         loading="lazy"
                         decoding="async"
-                        referrerpolicy="no-referrer"
                       />
                       <div class="h3-bip-front-overlay">
                         <span class="h3-bip-front-title">Edición Metro de Santiago · Línea 1</span>
@@ -13553,6 +14313,19 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
               }, delayMs + 640);
             }
           });
+
+          if (blockEl.id === 'h3-knowhow') {
+            const openerStage = document.getElementById('h3-opener-stage');
+            if (openerStage) {
+              if (prefersReducedMotion || autostart) {
+                openerStage.classList.add('is-puppets-visible');
+              } else {
+                window.setTimeout(() => {
+                  openerStage.classList.add('is-puppets-visible');
+                }, 260);
+              }
+            }
+          }
         }
 
         function maybeTriggerVizIntro() {
@@ -17282,6 +18055,10 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
           const chinaBeatChunk3El = document.getElementById('china-beat-chunk-3');
           const cardDragonEl = document.getElementById('japan-wave-card-dragon');
           const dengPuppetEl = document.getElementById('h1-deng-puppet');
+          const usaPuppetsEl = document.getElementById('h1-usa-puppets');
+          const japanPuppetsEl = document.getElementById('h1-japan-puppets');
+          const nesPuppetEl = document.getElementById('h1-nes-puppet');
+          const coolJapanPuppetsEl = document.getElementById('h1-cooljapan-puppets');
 
           if (!scrollyEl || !mapSvg || !cameraEl || !countriesLayer || !PREPROJECTED_MAP) return;
 
@@ -17972,7 +18749,9 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
             chinaIntroState = 'zooming';
 
             if (cardCoolJapanEl) cardCoolJapanEl.classList.remove('is-visible');
+            if (coolJapanPuppetsEl) coolJapanPuppetsEl.classList.remove('is-visible');
             if (cardP3El) cardP3El.classList.remove('is-visible');
+            if (nesPuppetEl) nesPuppetEl.classList.remove('is-visible');
             if (cardDragonEl) cardDragonEl.classList.remove('is-visible');
             if (dengPuppetEl) dengPuppetEl.classList.remove('is-visible');
             scrollyEl.dataset.wavesActive = 'false';
@@ -18512,8 +19291,12 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
             const wavesActive = p >= 0.612 && p < 0.785;
             scrollyEl.dataset.wavesActive = wavesActive ? 'true' : 'false';
             scrollyEl.dataset.waveProgress = waveT.toFixed(3);
-            if (cardP3El) cardP3El.classList.toggle('is-visible', p >= 0.614 && p < 0.688);
-            if (cardCoolJapanEl) cardCoolJapanEl.classList.toggle('is-visible', p >= 0.752 && p < 0.808);
+            const showP3Card = p >= 0.614 && p < 0.688;
+            const showCoolJapanCard = p >= 0.752 && p < 0.808;
+            if (cardP3El) cardP3El.classList.toggle('is-visible', showP3Card);
+            if (nesPuppetEl) nesPuppetEl.classList.toggle('is-visible', showP3Card);
+            if (cardCoolJapanEl) cardCoolJapanEl.classList.toggle('is-visible', showCoolJapanCard);
+            if (coolJapanPuppetsEl) coolJapanPuppetsEl.classList.toggle('is-visible', showCoolJapanCard);
 
             // Olas rojas concéntricas expandiéndose con el scroll
             scrollWaveRings.forEach(({ el, delay }) => {
@@ -18601,7 +19384,9 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
             const showUsaCard = p < 0.135;
             const showJapanCard = p >= 0.220 && p < 0.288;
             if (cardUsaEl) cardUsaEl.classList.toggle('is-visible', showUsaCard);
+            if (usaPuppetsEl) usaPuppetsEl.classList.toggle('is-visible', showUsaCard);
             if (cardJapanEl) cardJapanEl.classList.toggle('is-visible', showJapanCard);
+            if (japanPuppetsEl) japanPuppetsEl.classList.toggle('is-visible', showJapanCard);
 
             // Actos 6 y 7: Solo-China gigante + beat centrado con desenfoque + China a la izquierda con pergamino a la derecha
             const chinaIntroPlaying = chinaIntroState !== 'idle' && chinaIntroState !== 'completed';
@@ -19152,6 +19937,7 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
           // --- 4. Atlas Cultural de Teyvat ("El factor de la cultura") ---
           const ATLAS_REGIONS = {
             liyue: {
+              tag: 'Liyue · China',
               origin: 'Liyue → China · Corazón mitológico del juego',
               heading: 'Festivales, arquitectura y mitología exportada al mundo',
               summary:
@@ -19161,8 +19947,31 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
                 ['Rito de la Linterna: ', 'evento anual que refleja el Año Nuevo Chino y el Festival de los Faroles, enseñando gastronomía, supersticiones y valores familiares.'],
                 ['Ópera de Pekín global: ', 'personajes como Yun Jin llevaron este arte tradicional a millones de jugadores y visitas en YouTube.'],
               ],
+              images: [
+                {
+                  src: 'docs/imagenes/liyue1.webp',
+                  alt: 'Puerto de Liyue al atardecer con embarcaciones y arquitectura tradicional china',
+                  caption: 'Puerto de Liyue al atardecer: arquitectura portuaria y siluetas tradicionales chinas.',
+                },
+                {
+                  src: 'docs/imagenes/liyue2.jpg',
+                  alt: 'Rito de la Linterna en el puerto de Liyue iluminado de noche con farolillos',
+                  caption: 'El Rito de la Linterna ilumina Liyue evocando el Año Nuevo Chino y el Festival de los Faroles.',
+                },
+                {
+                  src: 'docs/imagenes/liyue3.jpg',
+                  alt: 'Cumbres kársticas de Liyue entre nubes inspiradas en los paisajes de Zhangjiajie',
+                  caption: 'Montañas kársticas entre nubes inspiradas en los paisajes naturales de Zhangjiajie.',
+                },
+                {
+                  src: 'docs/imagenes/liyue4.png',
+                  alt: 'Amanecer dorado sobre los acantilados y el puerto de Liyue',
+                  caption: 'Amanecer dorado sobre los muelles, puentes y riscos escarpados de Liyue.',
+                },
+              ],
             },
             inazuma: {
+              tag: 'Inazuma · Japón',
               origin: 'Inazuma → Japón · Representación para conquistar mercados clave',
               heading: 'Tradición japonesa tejida dentro de un universo chino',
               summary:
@@ -19172,8 +19981,31 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
                 ['Confianza local: ', 'el cuidado por las referencias históricas legitimó a un estudio chino frente a gigantes japoneses.'],
                 ['Diálogo asiático: ', 'el éxito en Japón confirmó que el soft power chino podía competir de igual a igual.'],
               ],
+              images: [
+                {
+                  src: 'docs/imagenes/inazuma1.jpeg',
+                  alt: 'Ciudad de Inazuma rodeada de cerezos en flor y arquitectura tradicional japonesa',
+                  caption: 'La ciudad de Inazuma entre cerezos en flor, puentes curvos y techumbres de inspiración nipona.',
+                },
+                {
+                  src: 'docs/imagenes/inazuma2.png',
+                  alt: 'Gran Santuario Narukami iluminado de noche con linternas y pétalos de cerezo',
+                  caption: 'El Gran Santuario Narukami refleja el rigor estético de los templos sintoístas japoneses.',
+                },
+                {
+                  src: 'docs/imagenes/inazuma3.webp',
+                  alt: 'Santuario nocturno de Inazuma bajo el Cerezo Sagrado iluminado por la luna',
+                  caption: 'Mitología insular y el Cerezo Sagrado bajo el cielo estrellado de Inazuma.',
+                },
+                {
+                  src: 'docs/imagenes/inazuma4.png',
+                  alt: 'Vista panorámica de las islas y aldea de Inazuma al atardecer',
+                  caption: 'Vista panorámica del archipiélago de Inazuma, sus aldeas costeras y el monte Yougou.',
+                },
+              ],
             },
             mondstadt: {
+              tag: 'Mondstadt · Europa',
               origin: 'Mondstadt → Europa · Puerta de entrada para Occidente',
               heading: 'Un punto de partida familiar antes de abrir las puertas a China',
               summary:
@@ -19183,8 +20015,31 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
                 ['Diseño cosmopolita: ', 'cada nación real inspira arquitectura, vestuario, nombres y relatos propios.'],
                 ['Efecto Caballo de Troya: ', 'el jugador entra por un mundo conocido y descubre la cultura china al avanzar.'],
               ],
+              images: [
+                {
+                  src: 'docs/imagenes/mondstadt1.png',
+                  alt: 'Vista aérea de la ciudad amurallada de Mondstadt con molinos de viento y catedral',
+                  caption: 'Vista aérea de Mondstadt: ciudad amurallada, molinos y catedral gótica de inspiración centroeuropea.',
+                },
+                {
+                  src: 'docs/imagenes/mondstadt2.png',
+                  alt: 'Plaza y casas de entramado de madera de inspiración europea en Mondstadt',
+                  caption: 'Casas con entramado de madera y banderines que ofrecen una entrada familiar al jugador occidental.',
+                },
+                {
+                  src: 'docs/imagenes/mondstadt3.png',
+                  alt: 'Paisaje inicial de Mondstadt desde la colina mirando hacia la ciudad y el lago',
+                  caption: 'La primera panorámica del viaje: praderas verdes y la silueta medieval de Mondstadt al fondo.',
+                },
+                {
+                  src: 'docs/imagenes/mondstadt4.png',
+                  alt: 'Calles adoquinadas, estandartes y molinos de viento en Mondstadt',
+                  caption: 'Calles adoquinadas, estandartes y dientes de león flotando en la ciudad de la libertad.',
+                },
+              ],
             },
             softpower: {
+              tag: 'Puente global · Teyvat',
               origin: 'Estrategia cultural · Soft power jugable',
               heading: 'Un universo narrativo que pocos juegos logran imitar',
               summary:
@@ -19193,6 +20048,28 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
                 ['Identidad exportable: ', 'personajes, mapas y eventos convierten la cultura en motor directo del éxito comercial.'],
                 ['Penetración sin fricción: ', 'al reflejar culturas extranjeras junto a la china, reduce prejuicios sobre el origen del juego.'],
                 ['Nuevo estándar: ', 'demostró que un videojuego 100% hecho en China puede liderar la conversación cultural mundial.'],
+              ],
+              images: [
+                {
+                  src: 'docs/imagenes/liyue2.jpg',
+                  alt: 'Rito de la Linterna en Liyue representando la cultura china',
+                  caption: 'Liyue (China): la tradición china como corazón festivo y narrativo del juego.',
+                },
+                {
+                  src: 'docs/imagenes/inazuma1.jpeg',
+                  alt: 'Ciudad de Inazuma representando la cultura japonesa',
+                  caption: 'Inazuma (Japón): representación cuidadosa para conquistar el exigente mercado japonés.',
+                },
+                {
+                  src: 'docs/imagenes/mondstadt3.png',
+                  alt: 'Panorámica de Mondstadt representando la estética europea',
+                  caption: 'Mondstadt (Europa): una puerta de entrada familiar para millones de jugadores occidentales.',
+                },
+                {
+                  src: 'docs/imagenes/liyue3.jpg',
+                  alt: 'Cumbres kársticas de Liyue entre nubes',
+                  caption: 'Un puente cultural que proyecta paisajes y símbolos chinos hacia audiencias de todo el planeta.',
+                },
               ],
             },
           };
@@ -19204,7 +20081,117 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
           const atlasSummaryEl = document.getElementById('h3-atlas-summary');
           const atlasListEl = document.getElementById('h3-atlas-list');
 
+          const carouselEl = document.getElementById('h3-region-carousel');
+          const carouselTrackEl = document.getElementById('h3-carousel-track');
+          const carouselPrevBtn = document.getElementById('h3-carousel-prev');
+          const carouselNextBtn = document.getElementById('h3-carousel-next');
+          const carouselRegionTagEl = document.getElementById('h3-carousel-region-tag');
+          const carouselCaptionEl = document.getElementById('h3-carousel-caption');
+          const carouselCounterEl = document.getElementById('h3-carousel-counter');
+          const carouselDotsEl = document.getElementById('h3-carousel-dots');
+
           let activeRegion = 'liyue';
+          let activeCarouselIdx = 0;
+
+          function updateCarouselView() {
+            const regionData = ATLAS_REGIONS[activeRegion];
+            if (!regionData || !regionData.images || !regionData.images.length) return;
+            const slides = regionData.images;
+            const total = slides.length;
+            activeCarouselIdx = ((activeCarouselIdx % total) + total) % total;
+
+            if (carouselTrackEl) {
+              carouselTrackEl.style.transform = `translate3d(-${activeCarouselIdx * 100}%, 0, 0)`;
+            }
+            if (carouselRegionTagEl) carouselRegionTagEl.textContent = regionData.tag;
+            if (carouselCaptionEl) carouselCaptionEl.textContent = slides[activeCarouselIdx].caption;
+            if (carouselCounterEl) carouselCounterEl.textContent = `${activeCarouselIdx + 1} / ${total}`;
+
+            if (carouselDotsEl) {
+              Array.from(carouselDotsEl.children).forEach((dot, idx) => {
+                const isActive = idx === activeCarouselIdx;
+                dot.classList.toggle('is-active', isActive);
+                dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+              });
+            }
+          }
+
+          function renderRegionCarousel(regionKey) {
+            const regionData = ATLAS_REGIONS[regionKey];
+            if (!regionData || !regionData.images || !carouselTrackEl) return;
+            activeCarouselIdx = 0;
+
+            carouselTrackEl.textContent = '';
+            regionData.images.forEach((item) => {
+              const fig = document.createElement('figure');
+              fig.className = 'h3-carousel-slide';
+              const img = document.createElement('img');
+              img.src = typeof window.__resolveDocsPath === 'function' ? window.__resolveDocsPath(item.src) : item.src;
+              img.alt = item.alt;
+              img.decoding = 'async';
+              fig.appendChild(img);
+              carouselTrackEl.appendChild(fig);
+            });
+
+            if (carouselDotsEl) {
+              carouselDotsEl.textContent = '';
+              regionData.images.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'h3-carousel-dot' + (idx === 0 ? ' is-active' : '');
+                dot.setAttribute('role', 'tab');
+                dot.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+                dot.setAttribute('aria-label', `Ver imagen ${idx + 1} de ${regionData.tag}`);
+                dot.addEventListener('click', () => {
+                  activeCarouselIdx = idx;
+                  updateCarouselView();
+                });
+                carouselDotsEl.appendChild(dot);
+              });
+            }
+
+            updateCarouselView();
+          }
+
+          if (carouselPrevBtn) {
+            carouselPrevBtn.addEventListener('click', () => {
+              activeCarouselIdx -= 1;
+              updateCarouselView();
+            });
+          }
+
+          if (carouselNextBtn) {
+            carouselNextBtn.addEventListener('click', () => {
+              activeCarouselIdx += 1;
+              updateCarouselView();
+            });
+          }
+
+          if (carouselEl) {
+            let touchStartX = null;
+            carouselEl.addEventListener(
+              'touchstart',
+              (evt) => {
+                if (evt.touches && evt.touches.length === 1) {
+                  touchStartX = evt.touches[0].clientX;
+                }
+              },
+              { passive: true }
+            );
+            carouselEl.addEventListener(
+              'touchend',
+              (evt) => {
+                if (touchStartX === null || !evt.changedTouches || !evt.changedTouches.length) return;
+                const dx = evt.changedTouches[0].clientX - touchStartX;
+                touchStartX = null;
+                if (Math.abs(dx) > 40) {
+                  activeCarouselIdx += dx < 0 ? 1 : -1;
+                  updateCarouselView();
+                }
+              },
+              { passive: true }
+            );
+          }
 
           function setAtlasRegion(regionKey) {
             const data = ATLAS_REGIONS[regionKey];
@@ -19217,6 +20204,8 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
               tab.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
               tab.tabIndex = isCurrent ? 0 : -1;
             });
+
+            renderRegionCarousel(regionKey);
 
             if (atlasOriginEl) atlasOriginEl.textContent = data.origin;
             if (atlasHeadingEl) atlasHeadingEl.textContent = data.heading;
@@ -19258,6 +20247,8 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
             });
           });
 
+          setAtlasRegion('liyue');
+
           // --- 5. Recorrido Chile (Metro Línea 1) + Tarjeta Bip! 3D ---
           const CHILE_STOPS = [
             {
@@ -19266,6 +20257,23 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
               title: 'Festival de Verano: el puntapié inicial en Chile',
               copy: 'El Festival de Verano de diciembre de 2023 fue el primero de cerca de una decena de eventos oficiales patrocinados por miHoYo en el país, realizado en varios lugares como el Mallplaza Oeste y distintos centros comerciales de Santiago para reunir a los fans y desplegar grandes campañas de marketing e influencia cultural.',
               meta: 'Sedes: Mallplaza Oeste y malls de Santiago · Activación oficial de miHoYo',
+              images: [
+                {
+                  src: 'docs/imagenes/festival_verano1.jpg',
+                  alt: 'Stand oficial de Genshin Impact en el Festival de Verano en Mallplaza Oeste con fans y cosplayers',
+                  caption: 'Activación oficial en Mallplaza Oeste con cosplayers y puestos temáticos.',
+                },
+                {
+                  src: 'docs/imagenes/festival_verano2.jpg',
+                  alt: 'Multitud de asistentes haciendo fila en el Festival de Verano de Genshin Impact en Santiago',
+                  caption: 'Cientos de fans congregados en las filas del Festival de Verano en Santiago.',
+                },
+                {
+                  src: 'docs/imagenes/festival_verano3.jpg',
+                  alt: 'Afiche oficial del Festival de Verano 2023 de Genshin Impact en Santiago de Chile',
+                  caption: 'Afiche oficial del Festival de Verano 2023 realizado del 14 al 16 de diciembre en Santiago.',
+                },
+              ],
             },
             {
               status: 'Parada 2 de 3 · Evento Canción Lunar',
@@ -19273,6 +20281,23 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
               title: 'Evento de la Canción Lunar: del juego a las calles',
               copy: 'En enero llegó el evento oficial de la Canción Lunar, reuniendo a miles de seguidores chilenos con estaciones de juego, talleres de cosplay, sorteos de figuras oficiales y tarreos nocturnos que consolidaron la presencia cultural del título en el país.',
               meta: 'Actividades: estaciones de juego · talleres de cosplay · sorteos de figuras oficiales · tarreos nocturnos',
+              images: [
+                {
+                  src: 'docs/imagenes/cancion_lunar1.jpeg',
+                  alt: 'Afiche oficial de Genshin Impact Song of the Welkin Moon junto a Movistar GameClub',
+                  caption: 'Campaña oficial «Canción Lunar» en colaboración con Movistar GameClub.',
+                },
+                {
+                  src: 'docs/imagenes/cancion_lunar2.jpg',
+                  alt: 'Estaciones de juego PS5 y comunidad gamer reunida durante el evento Canción Lunar',
+                  caption: 'Estaciones de juego y tarreos presenciales con la comunidad chilena.',
+                },
+                {
+                  src: 'docs/imagenes/cancion_lunar3.jpg',
+                  alt: 'Mural promocional oficial de la versión Canción Lunar en Santiago',
+                  caption: 'Mural a gran escala de la versión «Canción Lunar» instalado en Santiago.',
+                },
+              ],
             },
             {
               status: 'Parada 3 de 3 · Metro de Santiago Línea 1 y Tarjeta Bip!',
@@ -19280,6 +20305,18 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
               title: 'Un tren completo en Línea 1 y filas enormes por la Tarjeta Bip!',
               copy: 'Fue icónica la campaña en colaboración con el Metro de Santiago, brandeando por completo un tren de la Línea 1 con personajes del juego, además de la icónica tarjeta Bip! que sacaron en colaboración, la cual llenó con filas enormes varias estaciones de la capital (y la cual el autor de esta crónica logró conseguir).',
               meta: 'Hito urbano: tren Línea 1 brandeado por completo · Tarjeta Bip! edición oficial conmemorativa',
+              images: [
+                {
+                  src: 'docs/imagenes/metro_genshin1.jpg',
+                  alt: 'Tren de la Línea 1 del Metro de Santiago completamente brandeado con personajes de Genshin Impact',
+                  caption: 'Tren de la Línea 1 del Metro de Santiago intervenido por completo con arte de Genshin Impact.',
+                },
+                {
+                  src: 'docs/imagenes/metro_genshin2.jpg',
+                  alt: 'Filas multitudinarias en estaciones del Metro de Santiago para conseguir la tarjeta Bip! de Genshin Impact',
+                  caption: 'Largas filas dentro y fuera de las estaciones por la tarjeta Bip! edición conmemorativa.',
+                },
+              ],
             },
           ];
 
@@ -19291,7 +20328,114 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
           const chileCopyEl = document.getElementById('h3-chile-copy');
           const chileMetaEl = document.getElementById('h3-chile-meta');
 
+          const chileCarouselEl = document.getElementById('h3-chile-carousel');
+          const chileCarouselTrackEl = document.getElementById('h3-chile-carousel-track');
+          const chileCarouselPrevBtn = document.getElementById('h3-chile-carousel-prev');
+          const chileCarouselNextBtn = document.getElementById('h3-chile-carousel-next');
+          const chileCarouselCaptionEl = document.getElementById('h3-chile-carousel-caption');
+          const chileCarouselCounterEl = document.getElementById('h3-chile-carousel-counter');
+          const chileCarouselDotsEl = document.getElementById('h3-chile-carousel-dots');
+
           let activeChileStop = 0;
+          let activeChileSlideIdx = 0;
+
+          function updateChileCarouselView() {
+            const stop = CHILE_STOPS[activeChileStop];
+            if (!stop || !stop.images || !stop.images.length) return;
+            const total = stop.images.length;
+            activeChileSlideIdx = ((activeChileSlideIdx % total) + total) % total;
+
+            if (chileCarouselTrackEl) {
+              chileCarouselTrackEl.style.transform = `translate3d(-${activeChileSlideIdx * 100}%, 0, 0)`;
+            }
+            if (chileCarouselCaptionEl) chileCarouselCaptionEl.textContent = stop.images[activeChileSlideIdx].caption;
+            if (chileCarouselCounterEl) chileCarouselCounterEl.textContent = `${activeChileSlideIdx + 1} / ${total}`;
+
+            if (chileCarouselDotsEl) {
+              Array.from(chileCarouselDotsEl.children).forEach((dot, idx) => {
+                const isCurrent = idx === activeChileSlideIdx;
+                dot.classList.toggle('is-active', isCurrent);
+                dot.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+              });
+            }
+          }
+
+          function renderChileCarousel(stopIdx) {
+            const stop = CHILE_STOPS[stopIdx];
+            if (!stop || !stop.images || !chileCarouselTrackEl) return;
+            activeChileSlideIdx = 0;
+
+            chileCarouselTrackEl.textContent = '';
+            stop.images.forEach((item) => {
+              const fig = document.createElement('figure');
+              fig.className = 'h3-chile-carousel-slide';
+              const img = document.createElement('img');
+              img.src = typeof window.__resolveDocsPath === 'function' ? window.__resolveDocsPath(item.src) : item.src;
+              img.alt = item.alt;
+              img.decoding = 'async';
+              fig.appendChild(img);
+              chileCarouselTrackEl.appendChild(fig);
+            });
+
+            if (chileCarouselDotsEl) {
+              chileCarouselDotsEl.textContent = '';
+              stop.images.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'h3-carousel-dot' + (idx === 0 ? ' is-active' : '');
+                dot.setAttribute('role', 'tab');
+                dot.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+                dot.setAttribute('aria-label', `Ver foto ${idx + 1} del evento`);
+                dot.addEventListener('click', () => {
+                  activeChileSlideIdx = idx;
+                  updateChileCarouselView();
+                });
+                chileCarouselDotsEl.appendChild(dot);
+              });
+            }
+
+            updateChileCarouselView();
+          }
+
+          if (chileCarouselPrevBtn) {
+            chileCarouselPrevBtn.addEventListener('click', () => {
+              activeChileSlideIdx -= 1;
+              updateChileCarouselView();
+            });
+          }
+
+          if (chileCarouselNextBtn) {
+            chileCarouselNextBtn.addEventListener('click', () => {
+              activeChileSlideIdx += 1;
+              updateChileCarouselView();
+            });
+          }
+
+          if (chileCarouselEl) {
+            let chileTouchX = null;
+            chileCarouselEl.addEventListener(
+              'touchstart',
+              (evt) => {
+                if (evt.touches && evt.touches.length === 1) {
+                  chileTouchX = evt.touches[0].clientX;
+                }
+              },
+              { passive: true }
+            );
+            chileCarouselEl.addEventListener(
+              'touchend',
+              (evt) => {
+                if (chileTouchX === null || !evt.changedTouches || !evt.changedTouches.length) return;
+                const dx = evt.changedTouches[0].clientX - chileTouchX;
+                chileTouchX = null;
+                if (Math.abs(dx) > 40) {
+                  activeChileSlideIdx += dx < 0 ? 1 : -1;
+                  updateChileCarouselView();
+                }
+              },
+              { passive: true }
+            );
+          }
 
           function setChileStop(index) {
             const clamped = Math.max(0, Math.min(CHILE_STOPS.length - 1, Number(index) || 0));
@@ -19315,6 +20459,7 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
             if (chileTitleEl) chileTitleEl.textContent = stop.title;
             if (chileCopyEl) chileCopyEl.textContent = stop.copy;
             if (chileMetaEl) chileMetaEl.textContent = stop.meta;
+            renderChileCarousel(clamped);
           }
 
           chileStopBtns.forEach((btn, idx) => {
