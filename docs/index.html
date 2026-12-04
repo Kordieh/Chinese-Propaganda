@@ -5954,6 +5954,14 @@
         text-wrap: balance;
       }
 
+      [data-stagger-block='hito1-prohibition'] .h1-prose-card.h1-pergamino > .h1-prose-title {
+        text-align: center;
+        margin-top: clamp(24px, 3vw, 36px);
+        margin-bottom: 22px;
+        margin-inline: auto;
+        max-width: 34ch;
+      }
+
       .h1-prose p,
       .h1-prose-card p {
         margin: 0 0 16px;
@@ -6979,7 +6987,9 @@
 
       .h3-split-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 920px;
+        margin-inline: auto;
         gap: clamp(22px, 3vw, 36px);
         align-items: start;
       }
@@ -7176,183 +7186,6 @@
         margin: 10px 0 0;
         font-size: 0.78rem;
         color: var(--ink-muted);
-      }
-
-      /* Simulador interactivo de Gachapón (Free-to-Play) */
-      .h3-gacha-card {
-        background: linear-gradient(165deg, #1b222c 0%, #231d21 56%, #18171c 100%);
-        color: #fbf5e2;
-        border: 1px solid rgba(184, 138, 46, 0.45);
-        padding: 24px;
-        box-shadow: var(--shadow-soft);
-      }
-
-      .h3-gacha-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 12px;
-        padding-bottom: 14px;
-        border-bottom: 1px solid rgba(251, 245, 226, 0.14);
-        margin-bottom: 16px;
-      }
-
-      .h3-gacha-title {
-        margin: 0;
-        font-family: var(--font-display);
-        font-size: 1.18rem;
-        font-weight: 700;
-        color: #fbf5e2;
-      }
-
-      .h3-gacha-meta {
-        font-family: var(--font-mono);
-        font-size: 0.76rem;
-        color: #e6c678;
-        font-variant-numeric: tabular-nums;
-        white-space: nowrap;
-      }
-
-      .h3-gacha-stage {
-        position: relative;
-        min-height: 208px;
-        padding: 20px;
-        margin-bottom: 16px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        background:
-          radial-gradient(circle at 50% 42%, rgba(184, 138, 46, 0.18) 0%, rgba(27, 34, 44, 0.2) 55%, rgba(15, 16, 22, 0.6) 100%);
-        border: 1px solid rgba(251, 245, 226, 0.14);
-        overflow: hidden;
-      }
-
-      .h3-gacha-comet {
-        position: absolute;
-        top: -20%;
-        left: -25%;
-        width: 150%;
-        height: 3px;
-        background: linear-gradient(90deg, transparent 0%, #f5d88b 65%, #ffffff 100%);
-        transform: rotate(22deg) translate3d(-100%, 0, 0);
-        opacity: 0;
-        pointer-events: none;
-      }
-
-      .h3-gacha-stage.is-pulling .h3-gacha-comet {
-        animation: h3CometPass 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      }
-
-      .h3-gacha-stage[data-rarity='5'] {
-        border-color: rgba(230, 186, 86, 0.72);
-        background:
-          radial-gradient(circle at 50% 42%, rgba(230, 186, 86, 0.32) 0%, rgba(184, 53, 42, 0.16) 54%, rgba(15, 16, 22, 0.72) 100%);
-      }
-
-      .h3-gacha-stage[data-rarity='4'] {
-        border-color: rgba(96, 178, 152, 0.62);
-        background:
-          radial-gradient(circle at 50% 42%, rgba(45, 106, 90, 0.36) 0%, rgba(27, 34, 44, 0.36) 58%, rgba(15, 16, 22, 0.7) 100%);
-      }
-
-      @keyframes h3CometPass {
-        0% {
-          opacity: 0;
-          transform: rotate(22deg) translate3d(-85%, 0, 0);
-        }
-        25% {
-          opacity: 1;
-        }
-        100% {
-          opacity: 0;
-          transform: rotate(22deg) translate3d(85%, 180px, 0);
-        }
-      }
-
-      .h3-gacha-stars {
-        font-family: var(--font-mono);
-        font-size: 0.96rem;
-        letter-spacing: 0.18em;
-        color: #f3d27d;
-        margin-bottom: 8px;
-      }
-
-      .h3-gacha-result-name {
-        margin: 0 0 8px;
-        font-family: var(--font-display);
-        font-size: 1.24rem;
-        font-weight: 700;
-        color: #fbf5e2;
-      }
-
-      .h3-gacha-result-desc {
-        margin: 0;
-        max-width: 34ch;
-        font-size: 0.88rem;
-        line-height: 1.55;
-        color: rgba(251, 245, 226, 0.84);
-      }
-
-      .h3-gacha-stats {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
-        padding: 12px 0;
-        margin-bottom: 14px;
-        border-top: 1px solid rgba(251, 245, 226, 0.12);
-        border-bottom: 1px solid rgba(251, 245, 226, 0.12);
-        text-align: center;
-      }
-
-      .h3-gacha-stat-num {
-        display: block;
-        font-family: var(--font-mono);
-        font-size: 0.96rem;
-        font-weight: 700;
-        font-variant-numeric: tabular-nums;
-        color: #f3d79b;
-      }
-
-      .h3-gacha-stat-lbl {
-        font-size: 0.74rem;
-        color: rgba(251, 245, 226, 0.72);
-      }
-
-      .h3-gacha-controls {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        flex-wrap: wrap;
-      }
-
-      .h3-gacha-reset {
-        min-height: 44px;
-        padding: 8px 14px;
-        background: transparent;
-        border: 1px solid rgba(251, 245, 226, 0.26);
-        color: rgba(251, 245, 226, 0.88);
-        font-family: var(--font-serif);
-        font-size: 0.9rem;
-        white-space: nowrap;
-        cursor: pointer;
-        transition: border-color 180ms var(--ease-fluid), color 180ms var(--ease-fluid);
-      }
-
-      .h3-gacha-reset:hover,
-      .h3-gacha-reset:focus-visible {
-        border-color: #f3d79b;
-        color: #ffffff;
-        outline: none;
-      }
-
-      .h3-gacha-note {
-        margin: 14px 0 0;
-        font-size: 0.8rem;
-        line-height: 1.5;
-        color: rgba(251, 245, 226, 0.72);
       }
 
       /* Beat 3: El factor de la cultura — Atlas Interactivo de Teyvat */
@@ -10912,46 +10745,6 @@
                   </div>
                 </div>
               </div>
-
-              <aside class="h3-gacha-card stagger-item" data-stagger-order="3" aria-label="Demostración interactiva del modelo gachapón">
-                <div class="h3-gacha-head">
-                  <h4 class="h3-gacha-title">Así opera el «gachapón»</h4>
-                  <span class="h3-gacha-meta" id="h3-gacha-pity-label">Garantía 5★: 0 / 5</span>
-                </div>
-
-                <div class="h3-gacha-stage" id="h3-gacha-stage" data-rarity="0" aria-live="polite">
-                  <span class="h3-gacha-comet" aria-hidden="true"></span>
-                  <div class="h3-gacha-stars" id="h3-gacha-stars">★ ★ ★</div>
-                  <h5 class="h3-gacha-result-name" id="h3-gacha-name">Entrada gratuita, deseo coleccionable</h5>
-                  <p class="h3-gacha-result-desc" id="h3-gacha-desc">
-                    Pulsa «Pedir un deseo» para experimentar cómo el acceso gratuito convive con tiradas aleatorias que impulsan a buscar al personaje destacado.
-                  </p>
-                </div>
-
-                <div class="h3-gacha-stats">
-                  <div>
-                    <span class="h3-gacha-stat-num" id="h3-gacha-pulls">0</span>
-                    <span class="h3-gacha-stat-lbl">Deseos</span>
-                  </div>
-                  <div>
-                    <span class="h3-gacha-stat-num" id="h3-gacha-five">0</span>
-                    <span class="h3-gacha-stat-lbl">Personajes 5★</span>
-                  </div>
-                  <div>
-                    <span class="h3-gacha-stat-num" id="h3-gacha-rate">0%</span>
-                    <span class="h3-gacha-stat-lbl">Éxito 5★</span>
-                  </div>
-                </div>
-
-                <div class="h3-gacha-controls">
-                  <button type="button" class="btn-cartridge-primary" id="h3-gacha-pull-btn">Pedir un deseo</button>
-                  <button type="button" class="h3-gacha-reset" id="h3-gacha-reset-btn">Reiniciar</button>
-                </div>
-
-                <p class="h3-gacha-note">
-                  Simulador didáctico: al eliminar el precio inicial, millones de jugadores entran sin barreras y el deseo de desbloquear personajes nuevos sostiene la monetización global.
-                </p>
-              </aside>
             </div>
           </div>
         </section>
@@ -19797,144 +19590,7 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
             }
           }
 
-          // --- 3. Simulador interactivo del sistema Gachapón ---
-          const gachaStageEl = document.getElementById('h3-gacha-stage');
-          const gachaStarsEl = document.getElementById('h3-gacha-stars');
-          const gachaNameEl = document.getElementById('h3-gacha-name');
-          const gachaDescEl = document.getElementById('h3-gacha-desc');
-          const gachaPullsEl = document.getElementById('h3-gacha-pulls');
-          const gachaFiveEl = document.getElementById('h3-gacha-five');
-          const gachaRateEl = document.getElementById('h3-gacha-rate');
-          const gachaPityEl = document.getElementById('h3-gacha-pity-label');
-          const gachaPullBtn = document.getElementById('h3-gacha-pull-btn');
-          const gachaResetBtn = document.getElementById('h3-gacha-reset-btn');
-
-          const GACHA_PITY_LIMIT = 5;
-          const GACHA_POOL_3 = [
-            {
-              name: 'Espada de Hierro Blanco',
-              desc: 'Tirada común (3★): recompensa frecuente que mantiene el ritmo del juego y empuja a probar un nuevo deseo.',
-            },
-            {
-              name: 'Arco del Mensajero de Jade',
-              desc: 'Tirada común (3★): equipamiento básico; el acceso al juego sigue costando US$ 0, pero el personaje deseado aún espera.',
-            },
-            {
-              name: 'Lanza de Borla Carmesí',
-              desc: 'Tirada común (3★): objeto frecuente inspirado en la armería clásica china mientras sube el contador de garantía.',
-            },
-          ];
-          const GACHA_POOL_4 = [
-            {
-              name: 'Cocinera del Puerto de Liyue',
-              desc: 'Tirada destacada (4★): compañera inspirada en la gastronomía china. Aumenta la emoción y retiene al jugador en el gachapón.',
-            },
-            {
-              name: 'Músico del Festival de la Linterna',
-              desc: 'Tirada destacada (4★): personaje vinculado a celebraciones tradicionales, puente entre diseño jugable y cultura china.',
-            },
-          ];
-          const GACHA_POOL_5 = [
-            {
-              name: 'Guardián Dorado de Liyue (5★)',
-              desc: '¡Deseo legendario 5★! El personaje promocional concentra el deseo coleccionable que llevó a Genshin Impact a recaudar US$ 2.000 M en su primer año móvil.',
-            },
-            {
-              name: 'Maestra de los Cerezos de Inazuma (5★)',
-              desc: '¡Deseo legendario 5★! Al mezclar folclore asiático y tiradas limitadas, miHoYo transformó un juego gratuito en un fenómeno económico mundial.',
-            },
-          ];
-
-          const gachaState = {
-            pulls: 0,
-            fiveStars: 0,
-            pity: 0,
-            lastRarity: 0,
-            lastName: 'Entrada gratuita, deseo coleccionable',
-          };
-          let gachaCometTimer = 0;
-
-          function renderGachaStats() {
-            if (gachaPullsEl) gachaPullsEl.textContent = String(gachaState.pulls);
-            if (gachaFiveEl) gachaFiveEl.textContent = String(gachaState.fiveStars);
-            if (gachaRateEl) {
-              const rate = gachaState.pulls > 0 ? Math.round((gachaState.fiveStars / gachaState.pulls) * 100) : 0;
-              gachaRateEl.textContent = `${rate}%`;
-            }
-            if (gachaPityEl) {
-              gachaPityEl.textContent = `Garantía 5★: ${gachaState.pity} / ${GACHA_PITY_LIMIT}`;
-            }
-          }
-
-          function pullGacha() {
-            gachaState.pulls += 1;
-            gachaState.pity += 1;
-
-            let rarity = 3;
-            let pick;
-            if (gachaState.pity >= GACHA_PITY_LIMIT) {
-              rarity = 5;
-              gachaState.pity = 0;
-              gachaState.fiveStars += 1;
-              pick = GACHA_POOL_5[(gachaState.fiveStars - 1) % GACHA_POOL_5.length];
-            } else if (gachaState.pity === 3) {
-              rarity = 4;
-              pick = GACHA_POOL_4[(gachaState.pulls - 1) % GACHA_POOL_4.length];
-            } else {
-              rarity = 3;
-              pick = GACHA_POOL_3[(gachaState.pulls - 1) % GACHA_POOL_3.length];
-            }
-
-            gachaState.lastRarity = rarity;
-            gachaState.lastName = pick.name;
-
-            if (gachaStageEl) {
-              gachaStageEl.dataset.rarity = String(rarity);
-              if (!reduceMotion) {
-                gachaStageEl.classList.remove('is-pulling');
-                void gachaStageEl.offsetWidth;
-                gachaStageEl.classList.add('is-pulling');
-                clearTimeout(gachaCometTimer);
-                gachaCometTimer = setTimeout(() => {
-                  gachaStageEl.classList.remove('is-pulling');
-                }, 600);
-              }
-            }
-
-            if (gachaStarsEl) {
-              gachaStarsEl.textContent = Array(rarity).fill('★').join(' ');
-            }
-            if (gachaNameEl) gachaNameEl.textContent = pick.name;
-            if (gachaDescEl) gachaDescEl.textContent = pick.desc;
-            renderGachaStats();
-          }
-
-          function resetGacha() {
-            clearTimeout(gachaCometTimer);
-            gachaState.pulls = 0;
-            gachaState.fiveStars = 0;
-            gachaState.pity = 0;
-            gachaState.lastRarity = 0;
-            gachaState.lastName = 'Entrada gratuita, deseo coleccionable';
-
-            if (gachaStageEl) {
-              gachaStageEl.dataset.rarity = '0';
-              gachaStageEl.classList.remove('is-pulling');
-            }
-            if (gachaStarsEl) gachaStarsEl.textContent = '★ ★ ★';
-            if (gachaNameEl) gachaNameEl.textContent = 'Entrada gratuita, deseo coleccionable';
-            if (gachaDescEl) {
-              gachaDescEl.textContent =
-                'Pulsa «Pedir un deseo» para experimentar cómo el acceso gratuito convive con tiradas aleatorias que impulsan a buscar al personaje destacado.';
-            }
-            renderGachaStats();
-          }
-
-          if (gachaPullBtn) gachaPullBtn.addEventListener('click', pullGacha);
-          if (gachaResetBtn) gachaResetBtn.addEventListener('click', resetGacha);
-          renderGachaStats();
-
-          // --- 4. Atlas Cultural de Teyvat ("El factor de la cultura") ---
+          // --- 3. Atlas Cultural de Teyvat ("El factor de la cultura") ---
           const ATLAS_REGIONS = {
             liyue: {
               tag: 'Liyue · China',
@@ -21274,8 +20930,6 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
 
           window.__hito3 = {
             setStep: setKnowHowStep,
-            pullGacha,
-            resetGacha,
             setRegion: setAtlasRegion,
             setChileStop,
             toggleBip: toggleBipCard,
@@ -21292,7 +20946,6 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
               metricsAnimated,
               wukongAnimated,
               awardsAnimated,
-              gacha: { ...gachaState },
               activeRegion,
               activeChileStop,
               bipFlipped,
