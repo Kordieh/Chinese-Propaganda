@@ -9124,14 +9124,9 @@
           visibility 0s linear 920ms;
       }
 
-      .st-scene:not(.is-active):not(.is-exiting) {
-        content-visibility: hidden;
-      }
-
       .st-scene.is-active {
         opacity: 1;
         visibility: visible;
-        content-visibility: visible;
         transition:
           opacity 960ms var(--ease-fluid),
           visibility 0s linear 0s;
@@ -9311,10 +9306,595 @@
           width: 18vw;
         }
       }
+
+      /* ======================================================================
+         PANTALLA DE CARGA INICIAL CON FONDO DIFUMINADO, BARRA DE PROGRESO Y ETA
+         ====================================================================== */
+      body.is-site-loading {
+        overflow: hidden !important;
+      }
+
+      body.is-site-loading #shadow-theater-bg,
+      body.is-site-loading .greca-bar,
+      body.is-site-loading .site-header,
+      body.is-site-loading #portada {
+        filter: blur(12px) saturate(0.92);
+        transform: scale(1.012);
+        pointer-events: none;
+        user-select: none;
+      }
+
+      #shadow-theater-bg,
+      .greca-bar,
+      .site-header,
+      #portada {
+        transition:
+          filter 620ms cubic-bezier(0.22, 1, 0.36, 1),
+          transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .site-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: radial-gradient(
+          circle at 50% 42%,
+          rgba(250, 246, 238, 0.78) 0%,
+          rgba(243, 237, 226, 0.86) 62%,
+          rgba(232, 222, 206, 0.9) 100%
+        );
+        backdrop-filter: blur(18px) saturate(0.92);
+        -webkit-backdrop-filter: blur(18px) saturate(0.92);
+        opacity: 1;
+        visibility: visible;
+        transition:
+          opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0s linear 0s;
+      }
+
+      .site-preloader.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0s linear 560ms;
+      }
+
+      .site-preloader-card {
+        position: relative;
+        width: min(440px, 100%);
+        padding: 32px 30px 26px;
+        border-radius: 10px;
+        background: rgba(250, 246, 238, 0.94);
+        border: 1.5px solid rgba(184, 53, 42, 0.28);
+        box-shadow:
+          0 24px 60px rgba(27, 25, 23, 0.16),
+          0 2px 10px rgba(27, 25, 23, 0.06),
+          inset 0 0 0 5px rgba(200, 155, 60, 0.14);
+        text-align: center;
+        color: #1b1917;
+      }
+
+      .site-preloader-seal {
+        width: 52px;
+        height: 52px;
+        margin: 0 auto 14px;
+        display: grid;
+        place-items: center;
+        animation: preloaderSealPulse 2.1s ease-in-out infinite;
+      }
+
+      .site-preloader-seal svg {
+        width: 52px;
+        height: 52px;
+        filter: drop-shadow(0 4px 10px rgba(184, 53, 42, 0.24));
+      }
+
+      @keyframes preloaderSealPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.96;
+        }
+        50% {
+          transform: scale(1.05);
+          opacity: 1;
+        }
+      }
+
+      .site-preloader-kicker {
+        margin: 0 0 4px;
+        font-family: var(--font-sans);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #b8352a;
+      }
+
+      .site-preloader-title {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-size: clamp(1.22rem, 2.6vw, 1.46rem);
+        font-weight: 700;
+        line-height: 1.25;
+        color: #1b1917;
+      }
+
+      .site-preloader-phase {
+        margin: 0 0 18px;
+        min-height: 1.35em;
+        font-family: var(--font-sans);
+        font-size: 0.88rem;
+        color: #57524c;
+      }
+
+      .site-preloader-track {
+        position: relative;
+        width: 100%;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(27, 25, 23, 0.1);
+        overflow: hidden;
+        box-shadow: inset 0 1px 2px rgba(27, 25, 23, 0.14);
+      }
+
+      .site-preloader-fill {
+        position: relative;
+        width: 0%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #9f2920 0%, #b8352a 52%, #c89b3c 100%);
+        transition: width 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .site-preloader-fill::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.34) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        transform: translateX(-100%);
+        animation: preloaderSheen 1.45s linear infinite;
+      }
+
+      @keyframes preloaderSheen {
+        to {
+          transform: translateX(100%);
+        }
+      }
+
+      .site-preloader-meta {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-family: var(--font-sans);
+        font-size: 0.82rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .site-preloader-pct {
+        font-weight: 700;
+        color: #1b1917;
+      }
+
+      .site-preloader-count {
+        font-weight: 500;
+        color: #6b655e;
+        margin-left: 6px;
+      }
+
+      .site-preloader-eta {
+        color: #57524c;
+        text-align: right;
+      }
+
+      .site-preloader-skip {
+        margin-top: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 14px;
+        border-radius: 6px;
+        border: 1px solid rgba(184, 53, 42, 0.35);
+        background: transparent;
+        color: #b8352a;
+        font-family: var(--font-sans);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 280ms ease, background-color 180ms ease;
+      }
+
+      .site-preloader-skip.is-visible {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .site-preloader-skip:hover {
+        background: rgba(184, 53, 42, 0.08);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .site-preloader-seal,
+        .site-preloader-fill::after {
+          animation: none !important;
+        }
+      }
     </style>
   </head>
 
-  <body>
+  <body class="is-site-loading">
+    <!-- Pantalla de carga inicial con fondo difuminado, barra de progreso y tiempo estimado -->
+    <div
+      id="site-preloader"
+      class="site-preloader"
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+      aria-label="Cargando experiencia interactiva"
+    >
+      <div class="site-preloader-card">
+        <div class="site-preloader-seal" aria-hidden="true">
+          <svg viewBox="0 0 54 54">
+            <path d="M2 2 H44 V36 H38 V40 H34 V44 H2 Z" fill="#B8352A" />
+            <rect x="42" y="42" width="7" height="7" fill="#B8352A" />
+            <text
+              x="22"
+              y="30"
+              text-anchor="middle"
+              fill="#F3EDE2"
+              font-family="'Noto Serif SC', serif"
+              font-size="24"
+              font-weight="700"
+            >
+              游
+            </text>
+          </svg>
+        </div>
+        <p class="site-preloader-kicker">El despertar del dragón</p>
+        <h2 class="site-preloader-title">Preparando el teatro de sombras</h2>
+        <p id="site-preloader-phase" class="site-preloader-phase">Cargando portada, marionetas y escenarios…</p>
+        <div
+          id="site-preloader-progressbar"
+          class="site-preloader-track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="site-preloader-fill" class="site-preloader-fill"></div>
+        </div>
+        <div class="site-preloader-meta">
+          <span>
+            <span id="site-preloader-pct" class="site-preloader-pct">0%</span>
+            <span id="site-preloader-count" class="site-preloader-count">0 / 82 recursos</span>
+          </span>
+          <span id="site-preloader-eta" class="site-preloader-eta">Calculando tiempo estimado…</span>
+        </div>
+        <button id="site-preloader-skip" class="site-preloader-skip" type="button">
+          Continuar mientras termina
+        </button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var resolveSiteReady;
+        window.__siteReady = false;
+        window.__siteReadyPromise = new Promise(function (resolve) {
+          resolveSiteReady = resolve;
+        });
+        window.__preloadedImageCache = window.__preloadedImageCache || [];
+
+        var preloaderEl = document.getElementById('site-preloader');
+        var fillEl = document.getElementById('site-preloader-fill');
+        var barEl = document.getElementById('site-preloader-progressbar');
+        var pctEl = document.getElementById('site-preloader-pct');
+        var countEl = document.getElementById('site-preloader-count');
+        var etaEl = document.getElementById('site-preloader-eta');
+        var phaseEl = document.getElementById('site-preloader-phase');
+        var skipBtn = document.getElementById('site-preloader-skip');
+
+        // Manifiesto ponderado (ruta, peso aprox. en KB, grupo de escena)
+        // Grupos: 0 = portada y marcos, 1 = nubes y dragón, 2 = marionetas y personajes, 3 = montañas y escenarios paralaje
+        var MANIFEST = [
+          ['docs/imagenes/borde_frame1.webp', 3, 0],
+          ['docs/imagenes/borde_frame2.webp', 4, 0],
+          ['docs/imagenes/borde_frame3.webp', 2, 0],
+          ['docs/imagenes/borde_frame4.webp', 1, 0],
+          ['docs/imagenes/boton_pequeno.webp', 1, 0],
+          ['docs/imagenes/boton.webp', 2, 0],
+          ['docs/imagenes/fondo_cuadro_verde.webp', 51, 0],
+          ['docs/imagenes/fondo_pergamino.webp', 85, 0],
+          ['docs/imagenes/icono_advertencia.webp', 2, 0],
+          ['docs/imagenes/separador1.webp', 9, 0],
+          ['docs/imagenes/templo1.webp', 210, 0],
+          ['docs/imagenes/templo2.webp', 157, 0],
+          ['docs/imagenes/dragon_swat.webp', 64, 1],
+          ['docs/imagenes/nube1.webp', 74, 1],
+          ['docs/imagenes/nube2.webp', 32, 1],
+          ['docs/imagenes/nube3.webp', 84, 1],
+          ['docs/imagenes/nube4.webp', 36, 1],
+          ['docs/imagenes/nube5.webp', 47, 1],
+          ['docs/imagenes/nube6.webp', 31, 1],
+          ['docs/imagenes/nube7.webp', 86, 1],
+          ['docs/imagenes/nube8.webp', 62, 1],
+          ['docs/imagenes/palo.webp', 16, 2],
+          ['docs/imagenes/avion.webp', 172, 2],
+          ['docs/imagenes/gringo3.webp', 191, 2],
+          ['docs/imagenes/computer_space.webp', 231, 2],
+          ['docs/imagenes/mario.webp', 154, 2],
+          ['docs/imagenes/sonic.webp', 183, 2],
+          ['docs/imagenes/nes.webp', 174, 2],
+          ['docs/imagenes/doraemon.webp', 133, 2],
+          ['docs/imagenes/sailor_moon.webp', 191, 2],
+          ['docs/imagenes/sakura_card.webp', 241, 2],
+          ['docs/imagenes/deng_xiaping.webp', 190, 2],
+          ['docs/imagenes/personaje_genshin_1.webp', 218, 2],
+          ['docs/imagenes/personaje_genshin_2.webp', 228, 2],
+          ['docs/imagenes/personaje_genshin_3.webp', 216, 2],
+          ['docs/imagenes/personaje_wukong.webp', 224, 2],
+          ['docs/imagenes/recorte_amano.webp', 318, 2],
+          ['docs/imagenes/recorte_kojima.webp', 156, 2],
+          ['docs/imagenes/recorte_miyamoto.webp', 216, 2],
+          ['docs/imagenes/rama_cerezo.webp', 217, 2],
+          ['docs/imagenes/farolillo.webp', 104, 2],
+          ['docs/imagenes/tinta1.webp', 897, 3],
+          ['docs/imagenes/tinta2.webp', 871, 3],
+          ['docs/imagenes/montana1.webp', 300, 3],
+          ['docs/imagenes/montana2.webp', 577, 3],
+          ['docs/imagenes/montana3.webp', 221, 3],
+          ['docs/imagenes/montana4.webp', 518, 3],
+          ['docs/imagenes/montana5.webp', 82, 3],
+          ['docs/imagenes/montana6.webp', 349, 3],
+          ['docs/imagenes/montana7.webp', 346, 3],
+          ['docs/imagenes/montana8.webp', 502, 3],
+          ['docs/imagenes/montana9.webp', 141, 3],
+          ['docs/imagenes/montana10.webp', 150, 3],
+          ['docs/imagenes/montana11.webp', 383, 3],
+          ['docs/imagenes/montana12.webp', 49, 3],
+          ['docs/imagenes/montana13.webp', 142, 3],
+          ['docs/imagenes/montana14.webp', 138, 3],
+          ['docs/imagenes/montana15.webp', 37, 3],
+          ['docs/imagenes/montana16.webp', 120, 3],
+          ['docs/imagenes/montana17.webp', 362, 3],
+          ['docs/imagenes/montana18.webp', 62, 3],
+          ['docs/imagenes/montana19.webp', 62, 3],
+          ['docs/imagenes/montana20.webp', 70, 3],
+          ['docs/imagenes/deco5.webp', 9, 3],
+          ['docs/imagenes/deco6.webp', 13, 3],
+          ['docs/imagenes/deco7.webp', 7, 3],
+          ['docs/imagenes/deco8.webp', 10, 3],
+          ['docs/imagenes/deco9.webp', 25, 3],
+          ['docs/imagenes/deco10.webp', 8, 3],
+          ['docs/imagenes/deco11.webp', 8, 3],
+          ['docs/imagenes/deco12.webp', 42, 3],
+          ['docs/imagenes/deco13.webp', 67, 3],
+          ['docs/imagenes/deco15.webp', 55, 3],
+          ['docs/imagenes/deco16.webp', 149, 3],
+          ['docs/imagenes/deco17.webp', 26, 3],
+          ['docs/imagenes/deco18.webp', 13, 3],
+          ['docs/imagenes/deco19.webp', 16, 3],
+          ['docs/imagenes/deco20.webp', 24, 3],
+          ['docs/imagenes/deco21.webp', 6, 3],
+          ['docs/imagenes/deco22.webp', 25, 3],
+          ['docs/imagenes/deco23.webp', 9, 3],
+          ['docs/imagenes/deco24.webp', 41, 3],
+        ];
+
+        var PHASE_LABELS = [
+          'Cargando portada y tinta china…',
+          'Preparando nubes y transiciones…',
+          'Cargando marionetas y personajes…',
+          'Cargando montañas y escenarios paralaje…',
+        ];
+
+        var totalCount = MANIFEST.length;
+        var totalKb = 0;
+        for (var i = 0; i < totalCount; i += 1) {
+          totalKb += MANIFEST[i][1];
+        }
+
+        var loadedCount = 0;
+        var loadedKb = 0;
+        var currentPhase = 0;
+        var startedAt = performance.now();
+        var smoothedKbPerSec = 0;
+        var finished = false;
+        var etaTimerId = 0;
+
+        function formatEta(seconds) {
+          if (!isFinite(seconds) || seconds < 0) return 'Calculando tiempo estimado…';
+          if (seconds < 1.2) return 'Tiempo estimado: menos de 1 s';
+          var secs = Math.ceil(seconds);
+          if (secs < 60) return 'Tiempo estimado: ~' + secs + ' s';
+          var mins = Math.floor(secs / 60);
+          var rem = secs % 60;
+          return 'Tiempo estimado: ~' + mins + ' min' + (rem > 0 ? ' ' + rem + ' s' : '');
+        }
+
+        function updateUI(forceDone) {
+          var ratio = forceDone ? 1 : totalKb > 0 ? Math.min(1, loadedKb / totalKb) : 1;
+          var pct = forceDone ? 100 : Math.min(99, Math.round(ratio * 100));
+          if (loadedCount >= totalCount) pct = 100;
+
+          if (fillEl) fillEl.style.width = pct + '%';
+          if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
+          if (pctEl) pctEl.textContent = pct + '%';
+          if (countEl) countEl.textContent = Math.min(loadedCount, totalCount) + ' / ' + totalCount + ' recursos';
+
+          if (phaseEl) {
+            if (forceDone || loadedCount >= totalCount) {
+              phaseEl.textContent = '¡Todo listo! Desplegando escena…';
+            } else {
+              phaseEl.textContent = PHASE_LABELS[currentPhase] || PHASE_LABELS[0];
+            }
+          }
+
+          if (etaEl) {
+            if (forceDone || loadedCount >= totalCount) {
+              etaEl.textContent = 'Carga completa';
+            } else {
+              var elapsedSec = (performance.now() - startedAt) / 1000;
+              if (elapsedSec >= 0.35 && loadedKb >= 80 && loadedCount >= 4) {
+                var instantRate = loadedKb / elapsedSec;
+                smoothedKbPerSec = smoothedKbPerSec > 0 ? smoothedKbPerSec * 0.65 + instantRate * 0.35 : instantRate;
+                var remainingKb = Math.max(0, totalKb - loadedKb);
+                var etaSec = smoothedKbPerSec > 1 ? remainingKb / smoothedKbPerSec : -1;
+                etaEl.textContent = formatEta(etaSec);
+              } else {
+                etaEl.textContent = 'Calculando tiempo estimado…';
+              }
+            }
+          }
+        }
+
+        function finishPreloader(immediate) {
+          if (finished) return;
+          finished = true;
+          if (etaTimerId) {
+            window.clearInterval(etaTimerId);
+            etaTimerId = 0;
+          }
+          window.clearTimeout(skipShowTimer);
+          window.clearTimeout(hardTimeoutTimer);
+          updateUI(true);
+
+          var reveal = function () {
+            document.body.classList.remove('is-site-loading');
+            if (preloaderEl) {
+              preloaderEl.classList.add('is-done');
+              preloaderEl.setAttribute('aria-busy', 'false');
+            }
+            window.__siteReady = true;
+            if (typeof resolveSiteReady === 'function') {
+              resolveSiteReady();
+            }
+          };
+
+          if (immediate) {
+            reveal();
+          } else {
+            window.setTimeout(reveal, 240);
+          }
+        }
+
+        if (skipBtn) {
+          skipBtn.addEventListener('click', function () {
+            finishPreloader(true);
+          });
+        }
+
+        var skipShowTimer = window.setTimeout(function () {
+          if (!finished && skipBtn) {
+            skipBtn.classList.add('is-visible');
+          }
+        }, 10000);
+
+        var hardTimeoutTimer = window.setTimeout(function () {
+          finishPreloader(false);
+        }, 35000);
+
+        etaTimerId = window.setInterval(function () {
+          if (!finished) updateUI(false);
+        }, 200);
+
+        var cursor = 0;
+        var active = 0;
+        var CONCURRENCY = 6;
+
+        function resolveUrl(raw) {
+          if (typeof window.__resolveDocsPath === 'function') {
+            return window.__resolveDocsPath(raw);
+          }
+          return raw;
+        }
+
+        function loadEntry(entry) {
+          var rawUrl = entry[0];
+          var kb = entry[1];
+          var phase = entry[2];
+          if (phase > currentPhase) currentPhase = phase;
+
+          var img = new Image();
+          img.decoding = 'async';
+          var settled = false;
+          var triedFallback = false;
+
+          var settle = function () {
+            if (settled) return;
+            settled = true;
+            loadedCount += 1;
+            loadedKb += kb;
+            window.__preloadedImageCache.push(img);
+            updateUI(false);
+            active -= 1;
+            if (loadedCount >= totalCount) {
+              if (document.fonts && document.fonts.ready) {
+                var fontDone = false;
+                var doneOnce = function () {
+                  if (fontDone) return;
+                  fontDone = true;
+                  finishPreloader(false);
+                };
+                document.fonts.ready.then(doneOnce).catch(doneOnce);
+                window.setTimeout(doneOnce, 450);
+              } else {
+                finishPreloader(false);
+              }
+            } else {
+              pump();
+            }
+          };
+
+          img.onload = function () {
+            if (typeof img.decode === 'function') {
+              img.decode().catch(function () {}).then(settle);
+            } else {
+              settle();
+            }
+          };
+
+          img.onerror = function () {
+            if (!triedFallback && rawUrl.indexOf('docs/') === 0) {
+              triedFallback = true;
+              img.src = rawUrl.slice(5);
+              return;
+            }
+            settle();
+          };
+
+          img.src = resolveUrl(rawUrl);
+        }
+
+        function pump() {
+          while (active < CONCURRENCY && cursor < totalCount) {
+            var next = MANIFEST[cursor];
+            cursor += 1;
+            active += 1;
+            loadEntry(next);
+          }
+        }
+
+        updateUI(false);
+        pump();
+      })();
+    </script>
+
     <!-- Escenario fijo de paisajes estilo Genshin Impact + Teatro de Sombras (4 escenas con paralaje) -->
     <div id="shadow-theater-bg" class="shadow-theater-bg" data-active-scene="1" aria-hidden="true">
       <div class="st-atmosphere-glow"></div>
@@ -9322,92 +9902,92 @@
         <!-- Escena 1: Alba de Cumbres Doradas (Portada y apertura Hito 1) -->
         <div class="st-scene is-active" data-scene="1">
           <div class="st-layer" data-st-depth="0.10">
-            <img class="st-piece st-piece--top st-piece--ink st-s1-ink" src="docs/imagenes/tinta2.webp" alt="" loading="eager" decoding="async" />
+            <img class="st-piece st-piece--top st-piece--ink st-s1-ink" src="docs/imagenes/tinta2.webp" alt="" loading="eager" decoding="sync" />
           </div>
           <div class="st-layer" data-st-depth="0.24">
-            <img class="st-piece st-piece--left st-s1-m1" src="docs/imagenes/montana1.webp" alt="" loading="eager" decoding="async" />
-            <img class="st-piece st-piece--right st-s1-m4" src="docs/imagenes/montana4.webp" alt="" loading="eager" decoding="async" />
-            <img class="st-piece st-piece--left st-s1-m8" src="docs/imagenes/montana8.webp" alt="" loading="eager" decoding="async" />
+            <img class="st-piece st-piece--left st-s1-m1" src="docs/imagenes/montana1.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-s1-m4" src="docs/imagenes/montana4.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--left st-s1-m8" src="docs/imagenes/montana8.webp" alt="" loading="eager" decoding="sync" />
           </div>
           <div class="st-layer" data-st-depth="0.46">
-            <img class="st-piece st-piece--left st-s1-m12" src="docs/imagenes/montana12.webp" alt="" loading="eager" decoding="async" />
-            <img class="st-piece st-piece--right st-s1-m5" src="docs/imagenes/montana5.webp" alt="" loading="eager" decoding="async" />
+            <img class="st-piece st-piece--left st-s1-m12" src="docs/imagenes/montana12.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-s1-m5" src="docs/imagenes/montana5.webp" alt="" loading="eager" decoding="sync" />
           </div>
           <div class="st-layer" data-st-depth="0.76">
-            <img class="st-piece st-piece--left st-s1-d7" src="docs/imagenes/deco7.webp" alt="" loading="eager" decoding="async" />
-            <img class="st-piece st-piece--right st-s1-d10" src="docs/imagenes/deco10.webp" alt="" loading="eager" decoding="async" />
-            <img class="st-piece st-piece--left st-s1-d18" src="docs/imagenes/deco18.webp" alt="" loading="eager" decoding="async" />
-            <img class="st-piece st-piece--right st-s1-d20" src="docs/imagenes/deco20.webp" alt="" loading="eager" decoding="async" />
-            <img class="st-piece st-piece--bottom st-s1-d12" src="docs/imagenes/deco12.webp" alt="" loading="eager" decoding="async" />
+            <img class="st-piece st-piece--left st-s1-d7" src="docs/imagenes/deco7.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-s1-d10" src="docs/imagenes/deco10.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--left st-s1-d18" src="docs/imagenes/deco18.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-s1-d20" src="docs/imagenes/deco20.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--bottom st-s1-d12" src="docs/imagenes/deco12.webp" alt="" loading="eager" decoding="sync" />
           </div>
         </div>
 
         <!-- Escena 2: Pabellones y Niebla Celadón (Hito 1 Timeline, Prohibición y Gráfico) -->
         <div class="st-scene" data-scene="2">
           <div class="st-layer" data-st-depth="0.10">
-            <img class="st-piece st-piece--top st-piece--ink st-s2-ink" src="docs/imagenes/tinta1.webp" alt="" loading="lazy" decoding="async" />
+            <img class="st-piece st-piece--top st-piece--ink st-s2-ink" src="docs/imagenes/tinta1.webp" alt="" loading="eager" decoding="sync" />
           </div>
           <div class="st-layer" data-st-depth="0.24">
-            <img class="st-piece st-piece--bottom st-s2-m9" src="docs/imagenes/montana9.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--left st-s2-m7" src="docs/imagenes/montana7.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--right st-s2-m10" src="docs/imagenes/montana10.webp" alt="" loading="lazy" decoding="async" />
+            <img class="st-piece st-piece--bottom st-s2-m9" src="docs/imagenes/montana9.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--left st-s2-m7" src="docs/imagenes/montana7.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-s2-m10" src="docs/imagenes/montana10.webp" alt="" loading="eager" decoding="sync" />
           </div>
           <div class="st-layer" data-st-depth="0.46">
-            <img class="st-piece st-piece--left st-s2-m20" src="docs/imagenes/montana20.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--right st-s2-m18" src="docs/imagenes/montana18.webp" alt="" loading="lazy" decoding="async" />
+            <img class="st-piece st-piece--left st-s2-m20" src="docs/imagenes/montana20.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-s2-m18" src="docs/imagenes/montana18.webp" alt="" loading="eager" decoding="sync" />
           </div>
           <div class="st-layer" data-st-depth="0.76">
-            <img class="st-piece st-piece--left st-s2-d5" src="docs/imagenes/deco5.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--right st-s2-d11" src="docs/imagenes/deco11.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--right st-s2-d17" src="docs/imagenes/deco17.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--left st-s2-d22" src="docs/imagenes/deco22.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--bottom st-s2-d23" src="docs/imagenes/deco23.webp" alt="" loading="lazy" decoding="async" />
+            <img class="st-piece st-piece--left st-s2-d5" src="docs/imagenes/deco5.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-s2-d11" src="docs/imagenes/deco11.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-s2-d17" src="docs/imagenes/deco17.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--left st-s2-d22" src="docs/imagenes/deco22.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--bottom st-s2-d23" src="docs/imagenes/deco23.webp" alt="" loading="eager" decoding="sync" />
           </div>
         </div>
 
         <!-- Escena 3: Teatro de Sombras y Ámbar (Hito 2 Apertura y Mapa Tencent) -->
         <div class="st-scene" data-scene="3">
           <div class="st-layer" data-st-depth="0.10">
-            <img class="st-piece st-piece--top st-piece--ink st-s3-ink" src="docs/imagenes/tinta2.webp" alt="" loading="lazy" decoding="async" />
+            <img class="st-piece st-piece--top st-piece--ink st-s3-ink" src="docs/imagenes/tinta2.webp" alt="" loading="eager" decoding="sync" />
           </div>
           <div class="st-layer" data-st-depth="0.24">
-            <img class="st-piece st-piece--left st-s3-m2" src="docs/imagenes/montana2.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--bottom st-s3-m6" src="docs/imagenes/montana6.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--right st-s3-m17" src="docs/imagenes/montana17.webp" alt="" loading="lazy" decoding="async" />
+            <img class="st-piece st-piece--left st-s3-m2" src="docs/imagenes/montana2.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--bottom st-s3-m6" src="docs/imagenes/montana6.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-s3-m17" src="docs/imagenes/montana17.webp" alt="" loading="eager" decoding="sync" />
           </div>
           <div class="st-layer" data-st-depth="0.46">
-            <img class="st-piece st-piece--left st-s3-m16" src="docs/imagenes/montana16.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--right st-s3-m14" src="docs/imagenes/montana14.webp" alt="" loading="lazy" decoding="async" />
+            <img class="st-piece st-piece--left st-s3-m16" src="docs/imagenes/montana16.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-s3-m14" src="docs/imagenes/montana14.webp" alt="" loading="eager" decoding="sync" />
           </div>
           <div class="st-layer" data-st-depth="0.76">
-            <img class="st-piece st-piece--right st-s3-d8" src="docs/imagenes/deco8.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--top st-s3-d15" src="docs/imagenes/deco15.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--left st-s3-d21" src="docs/imagenes/deco21.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--right st-s3-d9" src="docs/imagenes/deco9.webp" alt="" loading="lazy" decoding="async" />
+            <img class="st-piece st-piece--right st-s3-d8" src="docs/imagenes/deco8.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--top st-s3-d15" src="docs/imagenes/deco15.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--left st-s3-d21" src="docs/imagenes/deco21.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-s3-d9" src="docs/imagenes/deco9.webp" alt="" loading="eager" decoding="sync" />
           </div>
         </div>
 
         <!-- Escena 4: Horizonte de Jade y Tinta (Hito 2 Galería y Hito 3) -->
         <div class="st-scene" data-scene="4">
           <div class="st-layer" data-st-depth="0.10">
-            <img class="st-piece st-piece--left st-piece--ink st-s4-ink1" src="docs/imagenes/tinta1.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--right st-piece--ink st-s4-ink2" src="docs/imagenes/tinta2.webp" alt="" loading="lazy" decoding="async" />
+            <img class="st-piece st-piece--left st-piece--ink st-s4-ink1" src="docs/imagenes/tinta1.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-piece--ink st-s4-ink2" src="docs/imagenes/tinta2.webp" alt="" loading="eager" decoding="sync" />
           </div>
           <div class="st-layer" data-st-depth="0.24">
-            <img class="st-piece st-piece--left st-s4-m3" src="docs/imagenes/montana3.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--right st-s4-m11" src="docs/imagenes/montana11.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--right st-s4-m13" src="docs/imagenes/montana13.webp" alt="" loading="lazy" decoding="async" />
+            <img class="st-piece st-piece--left st-s4-m3" src="docs/imagenes/montana3.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-s4-m11" src="docs/imagenes/montana11.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-s4-m13" src="docs/imagenes/montana13.webp" alt="" loading="eager" decoding="sync" />
           </div>
           <div class="st-layer" data-st-depth="0.46">
-            <img class="st-piece st-piece--left st-s4-m15" src="docs/imagenes/montana15.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--right st-s4-m19" src="docs/imagenes/montana19.webp" alt="" loading="lazy" decoding="async" />
+            <img class="st-piece st-piece--left st-s4-m15" src="docs/imagenes/montana15.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-s4-m19" src="docs/imagenes/montana19.webp" alt="" loading="eager" decoding="sync" />
           </div>
           <div class="st-layer" data-st-depth="0.76">
-            <img class="st-piece st-piece--left st-s4-d6" src="docs/imagenes/deco6.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--right st-s4-d13" src="docs/imagenes/deco13.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--left st-s4-d16" src="docs/imagenes/deco16.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--right st-s4-d19" src="docs/imagenes/deco19.webp" alt="" loading="lazy" decoding="async" />
-            <img class="st-piece st-piece--bottom st-s4-d24" src="docs/imagenes/deco24.webp" alt="" loading="lazy" decoding="async" />
+            <img class="st-piece st-piece--left st-s4-d6" src="docs/imagenes/deco6.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-s4-d13" src="docs/imagenes/deco13.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--left st-s4-d16" src="docs/imagenes/deco16.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--right st-s4-d19" src="docs/imagenes/deco19.webp" alt="" loading="eager" decoding="sync" />
+            <img class="st-piece st-piece--bottom st-s4-d24" src="docs/imagenes/deco24.webp" alt="" loading="eager" decoding="sync" />
           </div>
         </div>
       </div>
@@ -9636,16 +10216,16 @@
                   <div class="map-puppet-slot map-puppet-slot--gringo3">
                     <div class="deng-puppet-rig">
                       <div class="deng-puppet-sway">
-                        <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="lazy" decoding="async" />
-                        <img class="deng-puppet-figure" src="docs/imagenes/gringo3.webp" alt="" loading="lazy" decoding="async" />
+                        <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="eager" decoding="sync" />
+                        <img class="deng-puppet-figure" src="docs/imagenes/gringo3.webp" alt="" loading="eager" decoding="sync" />
                       </div>
                     </div>
                   </div>
                   <div class="map-puppet-slot map-puppet-slot--computer">
                     <div class="deng-puppet-rig">
                       <div class="deng-puppet-sway">
-                        <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="lazy" decoding="async" />
-                        <img class="deng-puppet-figure" src="docs/imagenes/computer_space.webp" alt="" loading="lazy" decoding="async" />
+                        <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="eager" decoding="sync" />
+                        <img class="deng-puppet-figure" src="docs/imagenes/computer_space.webp" alt="" loading="eager" decoding="sync" />
                       </div>
                     </div>
                   </div>
@@ -9670,16 +10250,16 @@
                   <div class="map-puppet-slot map-puppet-slot--mario">
                     <div class="deng-puppet-rig">
                       <div class="deng-puppet-sway">
-                        <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="lazy" decoding="async" />
-                        <img class="deng-puppet-figure" src="docs/imagenes/mario.webp" alt="" loading="lazy" decoding="async" />
+                        <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="eager" decoding="sync" />
+                        <img class="deng-puppet-figure" src="docs/imagenes/mario.webp" alt="" loading="eager" decoding="sync" />
                       </div>
                     </div>
                   </div>
                   <div class="map-puppet-slot map-puppet-slot--sonic">
                     <div class="deng-puppet-rig">
                       <div class="deng-puppet-sway">
-                        <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="lazy" decoding="async" />
-                        <img class="deng-puppet-figure" src="docs/imagenes/sonic.webp" alt="" loading="lazy" decoding="async" />
+                        <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="eager" decoding="sync" />
+                        <img class="deng-puppet-figure" src="docs/imagenes/sonic.webp" alt="" loading="eager" decoding="sync" />
                       </div>
                     </div>
                   </div>
@@ -9811,8 +10391,8 @@
                         class="asia-sakura-branch-img"
                         src="docs/imagenes/rama_cerezo.webp"
                         alt=""
-                        loading="lazy"
-                        decoding="async"
+                        loading="eager"
+                        decoding="sync"
                       />
                     </div>
                     <div class="asia-sakura-petals" id="asia-sakura-petals"></div>
@@ -9829,24 +10409,24 @@
                       class="asia-master-cutout asia-master-cutout--amano"
                       src="docs/imagenes/recorte_amano.webp"
                       alt="Ilustración en tinta de Yoshitaka Amano"
-                      loading="lazy"
-                      decoding="async"
+                      loading="eager"
+                      decoding="sync"
                     />
                     <img
                       id="master-kojima"
                       class="asia-master-cutout asia-master-cutout--kojima"
                       src="docs/imagenes/recorte_kojima.webp"
                       alt="Ilustración en tinta de Hideo Kojima"
-                      loading="lazy"
-                      decoding="async"
+                      loading="eager"
+                      decoding="sync"
                     />
                     <img
                       id="master-miyamoto"
                       class="asia-master-cutout asia-master-cutout--miyamoto"
                       src="docs/imagenes/recorte_miyamoto.webp"
                       alt="Ilustración en tinta de Shigeru Miyamoto"
-                      loading="lazy"
-                      decoding="async"
+                      loading="eager"
+                      decoding="sync"
                     />
                   </div>
                 </div>
@@ -9856,8 +10436,8 @@
                   <div class="map-puppet-slot map-puppet-slot--nes">
                     <div class="deng-puppet-rig">
                       <div class="deng-puppet-sway">
-                        <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="lazy" decoding="async" />
-                        <img class="deng-puppet-figure" src="docs/imagenes/nes.webp" alt="" loading="lazy" decoding="async" />
+                        <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="eager" decoding="sync" />
+                        <img class="deng-puppet-figure" src="docs/imagenes/nes.webp" alt="" loading="eager" decoding="sync" />
                       </div>
                     </div>
                   </div>
@@ -9884,24 +10464,24 @@
                   <div class="map-puppet-slot map-puppet-slot--sakura">
                     <div class="deng-puppet-rig">
                       <div class="deng-puppet-sway">
-                        <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="lazy" decoding="async" />
-                        <img class="deng-puppet-figure" src="docs/imagenes/sakura_card.webp" alt="" loading="lazy" decoding="async" />
+                        <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="eager" decoding="sync" />
+                        <img class="deng-puppet-figure" src="docs/imagenes/sakura_card.webp" alt="" loading="eager" decoding="sync" />
                       </div>
                     </div>
                   </div>
                   <div class="map-puppet-slot map-puppet-slot--doraemon">
                     <div class="deng-puppet-rig">
                       <div class="deng-puppet-sway">
-                        <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="lazy" decoding="async" />
-                        <img class="deng-puppet-figure" src="docs/imagenes/doraemon.webp" alt="" loading="lazy" decoding="async" />
+                        <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="eager" decoding="sync" />
+                        <img class="deng-puppet-figure" src="docs/imagenes/doraemon.webp" alt="" loading="eager" decoding="sync" />
                       </div>
                     </div>
                   </div>
                   <div class="map-puppet-slot map-puppet-slot--sailormoon">
                     <div class="deng-puppet-rig">
                       <div class="deng-puppet-sway">
-                        <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="lazy" decoding="async" />
-                        <img class="deng-puppet-figure" src="docs/imagenes/sailor_moon.webp" alt="" loading="lazy" decoding="async" />
+                        <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="eager" decoding="sync" />
+                        <img class="deng-puppet-figure" src="docs/imagenes/sailor_moon.webp" alt="" loading="eager" decoding="sync" />
                       </div>
                     </div>
                   </div>
@@ -9951,15 +10531,15 @@
                         class="deng-puppet-stick"
                         src="docs/imagenes/palo.webp"
                         alt=""
-                        loading="lazy"
-                        decoding="async"
+                        loading="eager"
+                        decoding="sync"
                       />
                       <img
                         class="deng-puppet-figure"
                         src="docs/imagenes/deng_xiaping.webp"
                         alt=""
-                        loading="lazy"
-                        decoding="async"
+                        loading="eager"
+                        decoding="sync"
                       />
                     </div>
                   </div>
@@ -10646,24 +11226,24 @@
                 <div class="h3-opener-puppet-slot h3-opener-puppet-slot--genshin1">
                   <div class="h3-opener-puppet-rig">
                     <div class="deng-puppet-sway">
-                      <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="lazy" decoding="async" />
-                      <img class="deng-puppet-figure" src="docs/imagenes/personaje_genshin_1.webp" alt="" loading="lazy" decoding="async" />
+                      <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="eager" decoding="sync" />
+                      <img class="deng-puppet-figure" src="docs/imagenes/personaje_genshin_1.webp" alt="" loading="eager" decoding="sync" />
                     </div>
                   </div>
                 </div>
                 <div class="h3-opener-puppet-slot h3-opener-puppet-slot--genshin2">
                   <div class="h3-opener-puppet-rig">
                     <div class="deng-puppet-sway">
-                      <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="lazy" decoding="async" />
-                      <img class="deng-puppet-figure" src="docs/imagenes/personaje_genshin_2.webp" alt="" loading="lazy" decoding="async" />
+                      <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="eager" decoding="sync" />
+                      <img class="deng-puppet-figure" src="docs/imagenes/personaje_genshin_2.webp" alt="" loading="eager" decoding="sync" />
                     </div>
                   </div>
                 </div>
                 <div class="h3-opener-puppet-slot h3-opener-puppet-slot--genshin3">
                   <div class="h3-opener-puppet-rig">
                     <div class="deng-puppet-sway">
-                      <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="lazy" decoding="async" />
-                      <img class="deng-puppet-figure" src="docs/imagenes/personaje_genshin_3.webp" alt="" loading="lazy" decoding="async" />
+                      <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="eager" decoding="sync" />
+                      <img class="deng-puppet-figure" src="docs/imagenes/personaje_genshin_3.webp" alt="" loading="eager" decoding="sync" />
                     </div>
                   </div>
                 </div>
@@ -10674,8 +11254,8 @@
                 <div class="h3-opener-puppet-slot h3-opener-puppet-slot--wukong">
                   <div class="h3-opener-puppet-rig">
                     <div class="deng-puppet-sway">
-                      <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="lazy" decoding="async" />
-                      <img class="deng-puppet-figure" src="docs/imagenes/personaje_wukong.webp" alt="" loading="lazy" decoding="async" />
+                      <img class="deng-puppet-stick" src="docs/imagenes/palo.webp" alt="" loading="eager" decoding="sync" />
+                      <img class="deng-puppet-figure" src="docs/imagenes/personaje_wukong.webp" alt="" loading="eager" decoding="sync" />
                     </div>
                   </div>
                 </div>
@@ -11594,59 +12174,59 @@
         <!-- Plano 1: Horizonte lejano (paralaje lento, depth 0.22) -->
         <div class="milestone-parallax-layer milestone-parallax-layer--far" data-depth="0.22">
           <div class="milestone-cloud-bank milestone-cloud-bank--left" style="--bank-speed: 0.65;">
-            <img class="milestone-cloud-sprite mcloud--far-1" src="docs/imagenes/nube2.webp" alt="" loading="lazy" decoding="async" />
-            <img class="milestone-cloud-sprite mcloud--far-3" src="docs/imagenes/nube4.webp" alt="" loading="lazy" decoding="async" />
-            <img class="milestone-cloud-sprite mcloud--far-4" src="docs/imagenes/nube1.webp" alt="" loading="lazy" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--far-1" src="docs/imagenes/nube2.webp" alt="" loading="eager" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--far-3" src="docs/imagenes/nube4.webp" alt="" loading="eager" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--far-4" src="docs/imagenes/nube1.webp" alt="" loading="eager" decoding="async" />
           </div>
           <div class="milestone-cloud-bank milestone-cloud-bank--right" style="--bank-speed: 0.65;">
-            <img class="milestone-cloud-sprite mcloud--far-2" src="docs/imagenes/nube2.webp" alt="" loading="lazy" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--far-2" src="docs/imagenes/nube2.webp" alt="" loading="eager" decoding="async" />
           </div>
         </div>
 
         <!-- Plano 2: Mar de cúmulos medio-profundo (depth 0.48) -->
         <div class="milestone-parallax-layer milestone-parallax-layer--midback" data-depth="0.48">
           <div class="milestone-cloud-bank milestone-cloud-bank--left" style="--bank-speed: 0.88;">
-            <img class="milestone-cloud-sprite mcloud--midback-1" src="docs/imagenes/nube5.webp" alt="" loading="lazy" decoding="async" />
-            <img class="milestone-cloud-sprite mcloud--midback-3" src="docs/imagenes/nube3.webp" alt="" loading="lazy" decoding="async" />
-            <img class="milestone-cloud-sprite mcloud--midback-4" src="docs/imagenes/nube7.webp" alt="" loading="lazy" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--midback-1" src="docs/imagenes/nube5.webp" alt="" loading="eager" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--midback-3" src="docs/imagenes/nube3.webp" alt="" loading="eager" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--midback-4" src="docs/imagenes/nube7.webp" alt="" loading="eager" decoding="async" />
           </div>
           <div class="milestone-cloud-bank milestone-cloud-bank--right" style="--bank-speed: 0.88;">
-            <img class="milestone-cloud-sprite mcloud--midback-2" src="docs/imagenes/nube6.webp" alt="" loading="lazy" decoding="async" />
-            <img class="milestone-cloud-sprite mcloud--midback-5 milestone-cloud-sprite--flip" src="docs/imagenes/nube5.webp" alt="" loading="lazy" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--midback-2" src="docs/imagenes/nube6.webp" alt="" loading="eager" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--midback-5 milestone-cloud-sprite--flip" src="docs/imagenes/nube5.webp" alt="" loading="eager" decoding="async" />
           </div>
         </div>
 
         <!-- Plano 3: Cúmulos intermedios protagonistas (depth 0.78) -->
         <div class="milestone-parallax-layer milestone-parallax-layer--midfront" data-depth="0.78">
           <div class="milestone-cloud-bank milestone-cloud-bank--left" style="--bank-speed: 1.08;">
-            <img class="milestone-cloud-sprite mcloud--midfront-1" src="docs/imagenes/nube8.webp" alt="" loading="lazy" decoding="async" />
-            <img class="milestone-cloud-sprite mcloud--midfront-2" src="docs/imagenes/nube3.webp" alt="" loading="lazy" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--midfront-1" src="docs/imagenes/nube8.webp" alt="" loading="eager" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--midfront-2" src="docs/imagenes/nube3.webp" alt="" loading="eager" decoding="async" />
           </div>
           <div class="milestone-cloud-bank milestone-cloud-bank--right" style="--bank-speed: 1.08;">
-            <img class="milestone-cloud-sprite mcloud--midfront-3" src="docs/imagenes/nube1.webp" alt="" loading="lazy" decoding="async" />
-            <img class="milestone-cloud-sprite mcloud--midfront-4" src="docs/imagenes/nube7.webp" alt="" loading="lazy" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--midfront-3" src="docs/imagenes/nube1.webp" alt="" loading="eager" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--midfront-4" src="docs/imagenes/nube7.webp" alt="" loading="eager" decoding="async" />
           </div>
         </div>
 
         <!-- Plano 4: Primer plano envolvente (paralaje rápido, depth 1.18) -->
         <div class="milestone-parallax-layer milestone-parallax-layer--fore" data-depth="1.18">
           <div class="milestone-cloud-bank milestone-cloud-bank--left" style="--bank-speed: 1.28;">
-            <img class="milestone-cloud-sprite mcloud--fore-1" src="docs/imagenes/nube6.webp" alt="" loading="lazy" decoding="async" />
-            <img class="milestone-cloud-sprite mcloud--fore-3" src="docs/imagenes/nube4.webp" alt="" loading="lazy" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--fore-1" src="docs/imagenes/nube6.webp" alt="" loading="eager" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--fore-3" src="docs/imagenes/nube4.webp" alt="" loading="eager" decoding="async" />
           </div>
           <div class="milestone-cloud-bank milestone-cloud-bank--right" style="--bank-speed: 1.28;">
-            <img class="milestone-cloud-sprite mcloud--fore-2" src="docs/imagenes/nube8.webp" alt="" loading="lazy" decoding="async" />
-            <img class="milestone-cloud-sprite mcloud--fore-4 milestone-cloud-sprite--flip" src="docs/imagenes/nube4.webp" alt="" loading="lazy" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--fore-2" src="docs/imagenes/nube8.webp" alt="" loading="eager" decoding="async" />
+            <img class="milestone-cloud-sprite mcloud--fore-4 milestone-cloud-sprite--flip" src="docs/imagenes/nube4.webp" alt="" loading="eager" decoding="async" />
           </div>
         </div>
       </div>
 
       <!-- Centro de revelación del Título y Subtítulo del Hito -->
       <div class="milestone-stage-card">
-        <img class="hero-corner hero-corner--tl" src="docs/imagenes/borde_frame1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-        <img class="hero-corner hero-corner--tr" src="docs/imagenes/borde_frame1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-        <img class="hero-corner hero-corner--compact hero-corner--bl" src="docs/imagenes/borde_frame4.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-        <img class="hero-corner hero-corner--compact hero-corner--br" src="docs/imagenes/borde_frame4.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <img class="hero-corner hero-corner--tl" src="docs/imagenes/borde_frame1.webp" alt="" aria-hidden="true" loading="eager" decoding="async" />
+        <img class="hero-corner hero-corner--tr" src="docs/imagenes/borde_frame1.webp" alt="" aria-hidden="true" loading="eager" decoding="async" />
+        <img class="hero-corner hero-corner--compact hero-corner--bl" src="docs/imagenes/borde_frame4.webp" alt="" aria-hidden="true" loading="eager" decoding="async" />
+        <img class="hero-corner hero-corner--compact hero-corner--br" src="docs/imagenes/borde_frame4.webp" alt="" aria-hidden="true" loading="eager" decoding="async" />
 
         <div class="milestone-stage-seal">
           <svg viewBox="0 0 48 48" class="seal-svg seal-svg--sm" aria-hidden="true">
@@ -11677,7 +12257,7 @@
           class="milestone-dragon-img"
           src="docs/imagenes/dragon_swat.webp"
           alt=""
-          loading="lazy"
+          loading="eager"
           decoding="async"
         />
       </div>
@@ -13520,7 +14100,13 @@ Tencent;Mundfish;Chipre;2021;Desconocido;Desconocido;`;
           function maybeStart() {
             if (started) return;
             started = true;
-            startInkAnimation();
+            if (window.__siteReadyPromise && !window.__siteReady) {
+              window.__siteReadyPromise.then(() => {
+                requestAnimationFrame(() => startInkAnimation());
+              });
+            } else {
+              startInkAnimation();
+            }
           }
 
           const fallbackId = window.setTimeout(maybeStart, 1800);
